@@ -1,0 +1,17 @@
+# Este repo nace con todo en riesgo alto: cualquier PR necesita el «Approve» de @guillem-olalla,
+# porque el ruleset de main exige la revisión de code owner (guillem-olalla/AI-Brain#21).
+# La regla general («*») va la primera, porque la última línea que casa es la que manda. Se puede cambiar por
+# las rutas propias del repo cuando se sepa cuáles son. Las de debajo son las comunes del harness y no se quitan.
+# Sin «/» delante, la carpeta o el archivo cuentan en cualquier nivel del repo.
+# Este archivo cae en .github/: cambiarlo también necesita ese «Approve».
+
+*             @guillem-olalla
+
+.github/      @guillem-olalla
+AGENTS.md     @guillem-olalla
+CLAUDE.md     @guillem-olalla
+CODEOWNERS    @guillem-olalla
+skills/       @guillem-olalla
+.agents/      @guillem-olalla
+hooks/        @guillem-olalla
+git-hooks/    @guillem-olalla
