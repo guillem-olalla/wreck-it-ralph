@@ -1,3 +1,5 @@
+![Wreck-It Ralph: agente de código abierto para romper aplicaciones web](docs/portada.jpg)
+
 # Wreck-It Ralph
 
 [In English](README.md)
