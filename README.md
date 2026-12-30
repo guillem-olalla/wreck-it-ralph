@@ -90,7 +90,7 @@ It counts against your Claude plan. If `ANTHROPIC_API_KEY` is in your environmen
 
 **The example:** the run saved in `ejemplo/informe/` took two and a half minutes and spent 24,000 new tokens, 7,000 output tokens and 207,000 re-read from the cache. Yours will differ.
 
-**A whole application:** the number of actions is what decides it. In the 12 measured runs, with a limit of 450 actions (the default), the agent took between 5 and 7 minutes, and the final check between 1.5 and 4 more, which spend no tokens. Each run spent between 89,000 and 155,000 new and output tokens, plus 0.5 to 1.6 million re-read from the cache. Those are small applications: a bigger one may spend more.
+**A whole application:** the number of actions is what decides it. In the 12 runs of the last measurement, with a limit of 450 actions (the default), the agent took between 4.5 and 7 minutes, and the final check between 1 and 3.5 more, which spend no tokens. Each run spent between 88,000 and 150,000 new and output tokens, plus 0.4 to 1.4 million re-read from the cache. Those are small applications: a bigger one may spend more.
 
 Before starting, the command says the model and the limits. When it finishes, the tokens. The final check uses no model.
 
@@ -125,19 +125,29 @@ With made-up applications that have bugs put in on purpose, and traps, which loo
 
 | | Bugs found | False alarms | Traps it fell for |
 |---|---|---|---|
-| **Test bench, one round** | **40 of 48** | 6 | 2 |
-| **Reserve, three rounds** | **11, 12 and 11 of 16** | 1, 1 and 1 | 0, 0 and 0 |
+| **Test bench, one round** | **38 of 48** | 13, unconfirmed | 1 |
+| **Reserve, three rounds** | **13, 12 and 12 of 16** | 4, 3 and 2, unconfirmed | 0, 0 and 0 |
 
-In the reserve, three of those finds are weak, one per round: the script hits a serious bug, but the report only describes a minor symptom of it. Without them it's 10, 11 and 10 of 16.
+- **The false alarms are provisional.** They are reports that code can't decide, and each one counts as a false alarm until another conversation confirms its proposed verdict. If all of them are confirmed, 1 is left on the test bench and none in the reserve.
+- **In the reserve, three of the finds are weak,** one per round: the script hits a serious bug, but the report only describes a minor symptom of it. Without them it's 12, 11 and 11 of 16.
 
-**The previous version,** on the same test bench, in three rounds:
+**The previous measurement,** from 2026-12-25, on the same applications:
+
+| | Bugs found | False alarms | Traps it fell for |
+|---|---|---|---|
+| Test bench, one round | 40 of 48 | 6 | 2 |
+| Reserve, three rounds | 11, 12 and 11 of 16 | 1, 1 and 1 | 0, 0 and 0 |
+
+For the agent, the only change between the two is that the engine now measures correctly how long an action takes. The differences are small and not enough to say whether it finds more or fewer bugs.
+
+**Before the single command,** on the same test bench, in three rounds:
 
 | | Bugs found, of 48 | False alarms | Traps it fell for |
 |---|---|---|---|
 | Clicking at random | 6, 8 and 7 | 4, 9 and 2 | 2, 2 and 2 |
-| The agent, previous version | 44, 40 and 40 | 3, 2 and 4 | 1, 1 and 1 |
+| The agent, first version | 44, 40 and 40 | 3, 2 and 4 | 1, 1 and 1 |
 
-One round of the test bench isn't enough to say whether this version finds more or fewer bugs than the previous one.
+One round of the test bench isn't enough to say whether this version finds more or fewer bugs than the earlier ones.
 
 **The score may be optimistic.** The test bench was written by the same session that wrote the tool. The reserve was written by another one, but with a model of the same family as the agent, and so was the judging of the reports that code couldn't decide. All the rounds, the bad ones too, are in [`mediciones/`](mediciones/README.md).
 
