@@ -52,6 +52,17 @@ test('la red cortada, con error y lenta, y vuelta a la normalidad', async () => 
   assert.equal(r.resultado, 'pasa', JSON.stringify(r).slice(0, 300));
   assert.equal((await correr(h, [{ a: 'red', modo: 'lenta', ms: 1200 }, P, { c: 'tarda_menos', ms: 1000 }], api)).resultado, 'falla');
 });
+// La carrera de la trampa T04, a propósito: la respuesta ya ha llegado entera y la página tarda 70 ms en pintarla. Quien mire
+// en ese hueco no ve peticiones y ve la página quieta desde el clic. Se repite porque el hueco no cae siempre igual.
+test('una acción lenta no se mide como rápida si se mira entre la respuesta y lo que pinta', { timeout: 60000 }, async () => {
+  const p = await pagina('<button onclick="fetch(\'/api/x\').then(r=>r.text()).then(t=>setTimeout(()=>{o.textContent=t},70))">Pedir</button><p id="o"></p>', { '/api/x': (_, res) => { setTimeout(() => res.end('ya'), 1200); } });
+  const una = async () => { const s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir(); try { await s.hacer({ a: 'ir', url: '/' }); return (await s.hacer({ a: 'pulsar', en: 'button "Pedir"' })).ms; } finally { await s.cerrar(); } };
+  try { const ms = []; for (let i = 0; i < 4; i++) ms.push(...await Promise.all([una(), una(), una()])); assert.ok(ms.every((x) => x >= 1200), `la respuesta tarda 1200 ms y dice ${ms.join(', ')}`); } finally { await p.cerrar(); }
+});
+test('una petición que no cambia nada de la pantalla no alarga lo que se dice que ha tardado', async () => {
+  const p = await pagina('<button onclick="o.textContent=\'ya\';fetch(\'/api/x\')">Ir</button><p id="o"></p>', { '/api/x': (_, res) => { setTimeout(() => res.end('ya'), 1200); } }), s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir();
+  try { await s.hacer({ a: 'ir', url: '/' }); const { ms } = await s.hacer({ a: 'pulsar', en: 'button "Ir"' }); assert.ok(ms < 1000, `ha pintado al momento y dice ${ms}`); } finally { await s.cerrar(); await p.cerrar(); }
+});
 test('ve los errores sin capturar, los desbordes y las faltas de accesibilidad', async () => {
   const r = await Promise.all([correr('<script>setTimeout(()=>{throw new Error("pum")})</script>', [{ a: 'esperar', ms: 200 }, { c: 'sin_errores' }]), correr('<div style="width:2000px">x</div>', [{ c: 'sin_desborde' }]), correr('<main><h1>x</h1><input></main>', [{ c: 'axe', regla: 'label' }]), correr('<main><h1>x</h1><label>a<input></label></main>', [{ c: 'axe' }])]);
   assert.match(r[0].motivo, /pum/); assert.match(r[1].motivo, /se sale/); assert.match(r[2].motivo, /^label/); assert.equal(r[3].resultado, 'pasa', r[3].motivo);

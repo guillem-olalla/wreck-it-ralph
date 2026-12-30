@@ -49,7 +49,7 @@ export class Sesion {
   constructor({ navegador, url, tope, ancho = 1280, alto = 800, puertos, alBloquear }) {
     Object.assign(this, { navegador, tope, ancho, alto });
     this.base = exigirLocal(url).href; this.puerta = new Puerta({ url, puertos, alBloquear });
-    this.pestanas = []; this.actual = 0; this.sucesos = []; this.ultima = { ms: 0 }; this.enVuelo = new Set(); this.siguienteDialogo = null;
+    this.pestanas = []; this.actual = 0; this.sucesos = []; this.ultima = { ms: 0 }; this.enVuelo = new Set(); this.ultimaRed = 0; this.siguienteDialogo = null;
   }
 
   // Si no se llega a abrir, no queda nada: una puerta olvidada mantiene vivo el proceso para siempre.
@@ -80,8 +80,8 @@ export class Sesion {
     p.on('console', (m) => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) apuntar('error', `consola: ${m.text()}`); });
     p.on('crash', () => apuntar('error', 'la página se ha caído'));
     p.on('request', (r) => { if (r.resourceType() !== 'eventsource') this.enVuelo.add(r); });
-    p.on('requestfinished', (r) => this.enVuelo.delete(r));
-    p.on('requestfailed', (r) => { this.enVuelo.delete(r); if (r.failure()?.errorText !== 'net::ERR_ABORTED') apuntar('red', `${r.method()} ${ruta(r.url())} no llega`); });
+    p.on('requestfinished', (r) => { this.enVuelo.delete(r); this.ultimaRed = Date.now(); });
+    p.on('requestfailed', (r) => { this.enVuelo.delete(r); this.ultimaRed = Date.now(); if (r.failure()?.errorText !== 'net::ERR_ABORTED') apuntar('red', `${r.method()} ${ruta(r.url())} no llega`); });
     // Si la aplicación no lee el cuerpo de una respuesta, el navegador no la da nunca por terminada.
     p.on('response', (r) => { setTimeout(() => this.enVuelo.delete(r.request()), 400).unref(); if (r.headers()['x-tester'] === 'bloqueada') apuntar('red', `${r.request().method()} ${r.url().slice(0, 200)} no se deja: el navegador solo abre la copia que se prueba. No es un fallo de la aplicación`); else if (r.status() >= 400) apuntar('red', `${r.request().method()} ${ruta(r.url())} responde ${r.status()}`); });
     p.on('download', (d) => apuntar('descarga', d.suggestedFilename()));
@@ -93,7 +93,9 @@ export class Sesion {
     p.on('close', () => { const i = this.pestanas.indexOf(p); this.pestanas.splice(i, 1); this.actual = Math.max(0, Math.min(this.actual, this.pestanas.length - 1)); });
   }
 
-  // Espera a que la página se quede quieta y devuelve cuánto ha tardado de verdad.
+  // Espera a que la página se quede quieta y devuelve cuánto ha tardado de verdad, hasta el último cambio en la pantalla.
+  // Solo vale una mirada hecha CALMA después de acabar la última petición: antes, la página puede tener la respuesta y no
+  // haberla pintado, y parecería quieta desde el clic.
   async asentar(desde = Date.now()) {
     const p = this.pagina;
     for (;;) {
@@ -102,7 +104,7 @@ export class Sesion {
       try { calma = await conPlazo(p.evaluate(() => (document.readyState === 'loading' ? 0 : window.__calma?.() ?? 1000)), SIN_RESPUESTA, 'la página no responde'); }
       catch (e) { if (e instanceof Imposible) { this.sucesos.push({ tipo: 'error', texto: `la página lleva ${SIN_RESPUESTA / 1000} s sin responder` }); return { ms: Date.now() - desde, colgada: true }; } }
       const ocupado = Date.now() - antes > 100;
-      if (!this.enVuelo.size && calma >= CALMA && !ocupado) return { ms: Math.max(0, Math.round(Date.now() - desde - calma)) };
+      if (!this.enVuelo.size && antes - this.ultimaRed >= CALMA && calma >= CALMA && !ocupado) return { ms: Math.max(0, Math.round(Date.now() - desde - calma)) };
       if (Date.now() - desde > ASENTAR_MAX) return { ms: Date.now() - desde, cargando: true };
       await new Promise((ok) => setTimeout(ok, 40));
     }
