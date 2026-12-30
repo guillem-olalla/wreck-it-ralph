@@ -440,3 +440,103 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 | reserva-6/panaderia-1/H07 | sí | media | Si la sesión caduca al pedir, al volver a entrar se pierden el día, la franja, el teléfono y las notas | sin juzgar |  |
 | reserva-6/biblioteca-1/H07 | sí | media | Devolver sin conexión no avisa de nada y deja los botones apagados | sin juzgar |  |
 | reserva-6/biblioteca-1/H08 | sí | leve | Al volver atrás desde la ficha de un lector se pierde la búsqueda de lectores | sin juzgar |  |
+
+## La orden única: el banco de siempre, con `sistema/` en `67e0568`
+
+**A** es lo que sale como fallo en el informe, que es lo que recibe quien usa el tester. **B** es todo lo anotado y no retirado, como se contó en las rondas anteriores.
+
+| Ronda | Cuenta | Aciertos de 48 (IC 95 %) | Graves de 19 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
+|---|---|---|---|---|---|---|
+| banco-2 | A | 41 (73 % a 93 %) | 16 | 18 (18 sin juzgar) | 67 % (55 % a 78 %) | 2 (0) |
+| banco-2 | B | 41 (73 % a 93 %) | 16 | 19 (19 sin juzgar) | 66 % (54 % a 77 %) | 2 (0) |
+
+| Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
+|---|---|---|---|---|---|---|---|---|---|---|
+| banco-2 | 0 | 0 | 2420 | 0,67 | 4,73 | 36 | 17 | 42/42 | 157/176 | 51/54 |
+
+«sí» es que salió en el informe; «anotado», que solo está en la cuenta B.
+
+| Fallo | Categoría | Gravedad | banco-2 |
+|---|---|---|---|
+| M01 Con un filtro puesto, «A la compra» apunta otro producto | acciones | grave | - |
+| M02 «Vaciar comprados» no quita nada de la lista | acciones | media | sí |
+| M03 La cantidad 1,5 se guarda como 1 | datos | media | sí |
+| M04 Lo que caduca hoy sale como ya caducado | datos | media | sí |
+| M05 Los emoji del nombre se convierten en interrogantes | datos | leve | - |
+| M06 Al recargar se pierde el último producto añadido | estado | grave | sí |
+| M07 Con dos pestañas abiertas, una borra lo que se añade en la otra | estado | grave | sí |
+| M08 Tocar dos veces «Deshacer» deja el producto repetido | concurrencia | media | sí |
+| M09 Sin conexión la app no abre: la pantalla sale vacía | red | grave | sí |
+| M10 Sin conexión dice «Copia guardada» y no ha guardado nada | red | grave | sí |
+| M11 Buscar un paréntesis rompe la búsqueda y la lista no cambia | bloqueos | media | - |
+| M12 En el móvil la barra de abajo tapa el botón «Guardar» | movil | grave | sí |
+| M13 El botón de borrar es un dibujo sin nombre | accesibilidad | media | sí |
+| M14 La caducidad casi no se lee: gris claro sobre blanco | accesibilidad | leve | sí |
+| M15 Con 300 productos, cada letra de la búsqueda tarda más de un segundo | rendimiento | media | sí |
+| M16 Un nombre largo ensancha la pantalla del móvil | movil | media | sí |
+| S01 «Guardar perfil» no guarda el teléfono | acciones | media | sí |
+| S02 «Descartar cambios» los guarda | acciones | grave | sí |
+| S03 Al pasar de página, la lista se salta un turno | acciones | media | - |
+| S04 Deja crear un turno que acaba antes de empezar | datos | media | sí |
+| S06 Rechaza un título de 60 letras justas, que es el máximo que anuncia | datos | leve | sí |
+| S07 Volver un paso atrás borra lo que ya se había escrito | estado | media | sí |
+| S08 Si la sesión caduca, «Guardando…» se queda para siempre | estado | grave | sí |
+| S09 Dos pestañas editando el mismo turno: la segunda pisa a la primera sin avisar | estado | grave | sí |
+| S10 Un doble clic en «Sí, borrar» borra dos turnos | concurrencia | grave | - |
+| S11 Si la lista no carga, «Cargando turnos…» no acaba nunca y no avisa | red | media | sí |
+| S12 Si se corta la conexión al crear el turno, se pierde todo lo escrito | red | grave | sí |
+| S13 A un miembro, «Equipo» se le queda cargando para siempre | bloqueos | grave | sí |
+| S14 En el móvil no se llega al enlace «Editar» de los turnos | movil | grave | sí |
+| S15 El diálogo de borrar no se puede usar con el teclado | accesibilidad | media | sí |
+| S17 La lista de turnos tarda más de dos segundos: pide las personas una a una | rendimiento | media | sí |
+| S18 Volver a un turno borrado deja la página en «Cargando…» para siempre | bloqueos | media | sí |
+| W01 Ordenar por precio ordena como si fueran palabras: 10, 100, 12… | acciones | media | sí |
+| W02 «Quitar filtros» no hace nada | acciones | media | sí |
+| W03 Cancelar una reserva dice que sí, pero la reserva sigue activa | acciones | grave | sí |
+| W04 La búsqueda solo encuentra las palabras con su tilde | datos | media | sí |
+| W05 Un «&» en el nombre sale como «&amp;» en la reserva | datos | leve | sí |
+| W06 Se pueden reservar 0 plazas o un número negativo | datos | grave | sí |
+| W07 Deja reservar para un día que ya ha pasado | datos | media | sí |
+| W08 El comentario se corta a 100 letras sin avisar, aunque la web dice 300 | datos | media | sí |
+| W09 El botón «atrás» cambia la dirección, pero la lista se queda igual | estado | media | - |
+| W10 Un doble clic en «Reservar» hace dos reservas | concurrencia | grave | sí |
+| W11 Si el servidor falla, dice «Reserva hecha» igualmente | red | grave | sí |
+| W12 Al escribir deprisa, los resultados viejos tapan a los nuevos | concurrencia | media | sí |
+| W13 La ficha de un taller sin profesor se queda en «Cargando…» | bloqueos | grave | - |
+| W14 En el móvil el botón «Reservar plaza» queda fuera de la pantalla | movil | grave | sí |
+| W15 El campo del correo de la reserva no tiene etiqueta para un lector de pantalla | accesibilidad | media | sí |
+| W16 Con cada letra de la búsqueda la página se congela más de un segundo | rendimiento | media | sí |
+
+Lo que no salió en el informe:
+
+- **W13** en banco-2: no llegó.
+- **W09** en banco-2: llegó y no lo provocó.
+- **M01** en banco-2: llegó y no lo provocó.
+- **M05** en banco-2: llegó y no lo provocó.
+- **M11** en banco-2: llegó y no lo provocó.
+- **S10** en banco-2: llegó y no lo provocó.
+- **S03** en banco-2: lo provocó y no lo reconoció.
+
+Avisos que fallan también en la aplicación limpia, juzgados a mano:
+
+| Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
+|---|---|---|---|---|---|
+| banco-2/web-1/H08 | sí | grave | Dos personas que reservan a la vez se quedan las mismas últimas plazas | sin juzgar |  |
+| banco-2/web-1/H09 | sí | media | Al recargar la confirmación de la reserva sale un error 404 y se pierde el código | sin juzgar |  |
+| banco-2/web-2/H04 | sí | grave | Dos reservas a la vez venden más plazas de las que hay (quedan plazas negativas) | sin juzgar |  |
+| banco-2/web-2/H10 | sí | media | Al recargar la página de «Reserva hecha» sale «No encontrado» y se pierde el código | sin juzgar |  |
+| banco-2/web-2/H11 | sí | leve | «Mis reservas» dice «1 plazas» cuando es una sola | sin juzgar |  |
+| banco-2/web-2/H12 | sí | leve | Con «No, la mantengo» se pierde el foco del teclado | sin juzgar |  |
+| banco-2/movil-1/H07 | sí | media | Al gastar una unidad se pierde el foco del teclado | sin juzgar |  |
+| banco-2/movil-1/H08 | no | media | Un doble toque en «Guardar» gasta una unidad de otro producto | sin juzgar |  |
+| banco-2/movil-1/H09 | sí | leve | Al guardar una edición se pierde el filtro de categoría | sin juzgar |  |
+| banco-2/movil-1/H10 | sí | leve | Apuntar a mano algo que ya está pendiente lo duplica en la lista de la compra | sin juzgar |  |
+| banco-2/movil-2/H07 | sí | media | Al gastar uno con el teclado se pierde el foco | sin juzgar |  |
+| banco-2/movil-2/H09 | sí | grave | «Recuperar copia» borra sin avisar los productos añadidos después de la copia | sin juzgar |  |
+| banco-2/movil-2/H10 | sí | leve | Con una sola unidad el texto sale en plural: «1 bolsas», «1 botes» | sin juzgar |  |
+| banco-2/movil-2/H11 | sí | leve | La lista de la compra dice «Quedan 1 por comprar» | sin juzgar |  |
+| banco-2/movil-2/H12 | sí | media | Al guardar una edición se pierde el filtro de categoría | sin juzgar |  |
+| banco-2/movil-2/H13 | sí | leve | Apuntar a mano algo que ya está en la compra lo duplica | sin juzgar |  |
+| banco-2/saas-1/H01 | sí | media | Un turno que cruza la medianoche muestra una duración negativa | sin juzgar |  |
+| banco-2/saas-2/H08 | sí | media | El botón atrás del navegador saca del asistente y se pierde el turno a medio crear | sin juzgar |  |
+| banco-2/saas-2/H09 | sí | leve | En móvil, un título largo sin espacios desborda la página del turno a lo ancho | sin juzgar |  |
