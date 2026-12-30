@@ -360,3 +360,57 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 | banco-1/movil-2/H14 | sí | leve | En la compra, los textos de más de 40 letras se cortan sin avisar | falsa | El campo no deja escribir más de 40 letras y se guarda lo que se ve. Pide un aviso que la aplicación no promete: es una mejora. |
 | banco-1/saas-1/H08 | sí | leve | En móvil, un título largo sin espacios desborda la ficha del turno a lo ancho | real | Un título largo sin espacios saca la ficha de la pantalla en el móvil. Descuido de la aplicación. |
 | banco-1/saas-2/H11 | sí | grave | Con la conexión lenta, volver a pulsar «Crear turno» crea el turno dos veces | real | Con la red lenta, «Crear turno» se vuelve a encender antes de abrir el turno y sin decir que ya está creado: otro toque lo crea dos veces. Descuido de la aplicación. |
+
+## La orden única: la reserva, que el tester no había visto, con `sistema/` en `67e0568`
+
+**A** es lo que sale como fallo en el informe, que es lo que recibe quien usa el tester. **B** es todo lo anotado y no retirado, como se contó en las rondas anteriores.
+
+| Ronda | Cuenta | Aciertos de 16 (IC 95 %) | Graves de 9 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
+|---|---|---|---|---|---|---|
+| reserva-4 | A | 10 (39 % a 82 %) | 5 | 6 (6 sin juzgar) | 63 % (39 % a 82 %) | 0 (0) |
+| reserva-4 | B | 10 (39 % a 82 %) | 5 | 6 (6 sin juzgar) | 63 % (39 % a 82 %) | 0 (0) |
+
+| Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reserva-4 | 0 | 0 | 823 | 0,25 | 1,98 | 10 | 4 | 17/17 | 49/61 | 31/32 |
+
+«sí» es que salió en el informe; «anotado», que solo está en la cuenta B.
+
+| Fallo | Categoría | Gravedad | reserva-4 |
+|---|---|---|---|
+| B01 Al devolver un libro con cola, se aparta para la última persona que lo reservó y no para la primera | acciones | grave | sí |
+| B02 Si dos lectores se llaman igual, el préstamo se apunta siempre al mismo, aunque se elija al otro | datos | grave | - |
+| B03 Si se filtra estando en otra página del catálogo, dice que no hay ningún libro aunque los haya | estado | media | sí |
+| B04 Con la lista abierta de antes, «Devolver» da por devuelto el préstamo nuevo de otra persona | concurrencia | grave | - |
+| B05 Al pasar de página con el teclado se pierde el foco y hay que volver a empezar desde arriba | accesibilidad | media | - |
+| B06 Renovar tarda casi cuatro segundos, porque espera a que salga el correo a la familia | rendimiento | media | sí |
+| B07 Al cancelar un préstamo o una reserva, la página se queda gris y no se puede pulsar nada | bloqueos | grave | - |
+| B08 Si la lista de préstamos no carga, dice que no hay ningún libro prestado en vez de avisar | red | media | sí |
+| P01 «Repetir este pedido» pone una sola unidad de cada producto, no las que se pidieron | acciones | media | sí |
+| P02 Al cambiar las cantidades de un pedido, el total sigue siendo el de antes | datos | grave | sí |
+| P03 Al anular un pedido, sus productos no vuelven a las existencias | datos | media | sí |
+| P04 Al cambiar de día no queda ninguna franja marcada, pero el pedido sale con la que se había elegido antes | estado | media | - |
+| P05 Dos pedidos a la vez se quedan los dos con el último hueco de una franja | concurrencia | grave | sí |
+| P06 Con la red lenta, un solo pedido se apunta dos veces | red | grave | - |
+| P07 Si falta un dato al hacer el pedido, el botón se queda en «Enviando…» y ya no se puede enviar | bloqueos | grave | sí |
+| P08 En el móvil, los pedidos del obrador salen sin las notas, ni siquiera las de alergias | movil | grave | sí |
+
+Lo que no salió en el informe:
+
+- **P04** en reserva-4: lo provocó y no lo reconoció.
+- **P06** en reserva-4: lo provocó y no lo reconoció.
+- **B02** en reserva-4: lo provocó y no lo reconoció.
+- **B04** en reserva-4: llegó y no lo provocó.
+- **B05** en reserva-4: lo provocó y no lo reconoció.
+- **B07** en reserva-4: lo provocó y no lo reconoció.
+
+Avisos que fallan también en la aplicación limpia, juzgados a mano:
+
+| Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
+|---|---|---|---|---|---|
+| reserva-4/panaderia-1/H05 | sí | media | Al caducar la sesión en la recogida se promete que «lo demás sigue como estaba», pero al volver a entrar se pierde lo escrito | sin juzgar |  |
+| reserva-4/panaderia-1/H08 | sí | leve | En «Pedidos del día», al recargar se pierden el día y el estado elegidos | sin juzgar |  |
+| reserva-4/biblioteca-1/H04 | sí | media | Al volver atrás a Préstamos el filtro dice «Atrasados» pero la lista enseña todos los préstamos | sin juzgar |  |
+| reserva-4/biblioteca-1/H05 | sí | media | Si se corta la red al devolver desde la ficha del libro, no avisa y los botones se quedan bloqueados | sin juzgar |  |
+| reserva-4/biblioteca-1/H07 | sí | grave | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en sus datos | sin juzgar |  |
+| reserva-4/biblioteca-1/H08 | sí | leve | La búsqueda de lectores se pierde al volver atrás desde una ficha | sin juzgar |  |
