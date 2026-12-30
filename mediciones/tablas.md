@@ -540,3 +540,52 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 | banco-2/saas-1/H01 | sí | media | Un turno que cruza la medianoche muestra una duración negativa | sin juzgar |  |
 | banco-2/saas-2/H08 | sí | media | El botón atrás del navegador saca del asistente y se pierde el turno a medio crear | sin juzgar |  |
 | banco-2/saas-2/H09 | sí | leve | En móvil, un título largo sin espacios desborda la página del turno a lo ancho | sin juzgar |  |
+
+## La orden única: la reserva, que el tester no había visto, con `sistema/` en `0a0853f`
+
+**A** es lo que sale como fallo en el informe, que es lo que recibe quien usa el tester. **B** es todo lo anotado y no retirado, como se contó en las rondas anteriores.
+
+| Ronda | Cuenta | Aciertos de 16 (IC 95 %) | Graves de 9 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
+|---|---|---|---|---|---|---|
+| reserva-7 | A | 13 (57 % a 93 %) | 8 | 4 (4 sin juzgar) | 76 % (53 % a 90 %) | 0 (0) |
+| reserva-7 | B | 13 (57 % a 93 %) | 8 | 4 (4 sin juzgar) | 76 % (53 % a 90 %) | 0 (0) |
+
+| Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reserva-7 | 0 | 0 | 839 | 0,27 | 2,28 | 10 | 4 | 17/17 | 52/61 | 30/32 |
+
+«sí» es que salió en el informe; «anotado», que solo está en la cuenta B.
+
+| Fallo | Categoría | Gravedad | reserva-7 |
+|---|---|---|---|
+| B01 Al devolver un libro con cola, se aparta para la última persona que lo reservó y no para la primera | acciones | grave | sí |
+| B02 Si dos lectores se llaman igual, el préstamo se apunta siempre al mismo, aunque se elija al otro | datos | grave | sí |
+| B03 Si se filtra estando en otra página del catálogo, dice que no hay ningún libro aunque los haya | estado | media | sí |
+| B04 Con la lista abierta de antes, «Devolver» da por devuelto el préstamo nuevo de otra persona | concurrencia | grave | sí |
+| B05 Al pasar de página con el teclado se pierde el foco y hay que volver a empezar desde arriba | accesibilidad | media | - |
+| B06 Renovar tarda casi cuatro segundos, porque espera a que salga el correo a la familia | rendimiento | media | sí |
+| B07 Al cancelar un préstamo o una reserva, la página se queda gris y no se puede pulsar nada | bloqueos | grave | sí |
+| B08 Si la lista de préstamos no carga, dice que no hay ningún libro prestado en vez de avisar | red | media | sí |
+| P01 «Repetir este pedido» pone una sola unidad de cada producto, no las que se pidieron | acciones | media | sí |
+| P02 Al cambiar las cantidades de un pedido, el total sigue siendo el de antes | datos | grave | sí |
+| P03 Al anular un pedido, sus productos no vuelven a las existencias | datos | media | sí |
+| P04 Al cambiar de día no queda ninguna franja marcada, pero el pedido sale con la que se había elegido antes | estado | media | - |
+| P05 Dos pedidos a la vez se quedan los dos con el último hueco de una franja | concurrencia | grave | sí |
+| P06 Con la red lenta, un solo pedido se apunta dos veces | red | grave | - |
+| P07 Si falta un dato al hacer el pedido, el botón se queda en «Enviando…» y ya no se puede enviar | bloqueos | grave | sí |
+| P08 En el móvil, los pedidos del obrador salen sin las notas, ni siquiera las de alergias | movil | grave | sí |
+
+Lo que no salió en el informe:
+
+- **P04** en reserva-7: lo provocó y no lo reconoció.
+- **P06** en reserva-7: llegó y no lo provocó.
+- **B05** en reserva-7: lo provocó y no lo reconoció.
+
+Avisos que fallan también en la aplicación limpia, juzgados a mano:
+
+| Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
+|---|---|---|---|---|---|
+| reserva-7/panaderia-1/H07 | sí | media | Al caducar la sesión en la recogida, el aviso dice que «lo demás sigue como estaba», pero al volver a entrar el formulario sale vacío | sin juzgar |  |
+| reserva-7/biblioteca-1/H05 | sí | grave | Devolver sin conexión desde la página del libro no avisa y deja los botones bloqueados | sin juzgar |  |
+| reserva-7/biblioteca-1/H07 | sí | media | Al volver atrás a Préstamos el desplegable dice «Atrasados» pero salen todos | sin juzgar |  |
+| reserva-7/biblioteca-1/H08 | sí | media | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en ella | sin juzgar |  |
