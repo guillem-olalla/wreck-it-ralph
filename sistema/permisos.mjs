@@ -1,6 +1,7 @@
 // Con qué permisos corre el servicio del tester: Node solo le deja leer su propia carpeta, el navegador y las pasadas, y
 // escribir en las pasadas. Aunque un agente encontrara la forma de pedirle un archivo del banco o del disco, el proceso
 // no puede leerlo. test/aislamiento.test.mjs lo comprueba con estos mismos permisos.
+// La red no se corta: el servicio necesita su canal y el navegador. A dónde llega el navegador lo decide la Puerta (motor/limites.mjs).
 import { fileURLToPath } from 'node:url';
 import { realpathSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -14,8 +15,11 @@ const NAVEGADORES = barras(process.env.PLAYWRIGHT_BROWSERS_PATH ?? DE_FABRICA[pr
 // Lo que Playwright mira al cargar para saber en qué Linux está. No hay nada del banco ahí.
 const DEL_SISTEMA = process.platform !== 'linux' ? [] : ['/proc/sys/fs/binfmt_misc/WSLInterop', '/proc/version', '/proc/self/cgroup', '/etc/os-release', '/usr/lib/os-release', '/etc/lsb-release', '/.dockerenv', '/run/.containerenv', '/run/WSL', '/dev/shm'];
 
+// Desde Node 25, --permission corta también la red y hay que darla. Las versiones anteriores no la cortan ni conocen la opción.
+const RED = process.allowedNodeEnvironmentFlags.has('--allow-net') ? ['--allow-net'] : [];
+
 export function permisos(pasadas) {
   const leer = [SISTEMA, `${RAIZ}node_modules/`, `${RAIZ}package.json`, NAVEGADORES, pasadas, ...DEL_SISTEMA];
   if (existsSync(NAVEGADORES)) leer.push(realpathSync(NAVEGADORES));
-  return ['--permission', '--no-warnings', '--allow-child-process', ...leer.map((r) => `--allow-fs-read=${r}`), `--allow-fs-write=${pasadas}`];
+  return ['--permission', '--no-warnings', '--allow-child-process', ...RED, ...leer.map((r) => `--allow-fs-read=${r}`), `--allow-fs-write=${pasadas}`];
 }

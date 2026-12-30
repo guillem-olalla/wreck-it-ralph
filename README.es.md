@@ -18,7 +18,7 @@ El informe entero del que sale está en [`ejemplo/informe/`](ejemplo/informe/inf
 
 Hace falta un ordenador con Linux, macOS o Windows, y:
 
-1. **Node 22.13 o más nuevo**, de [nodejs.org](https://nodejs.org).
+1. **Node 22 (22.13 o más nuevo) o Node 26**, de [nodejs.org](https://nodejs.org). Son las dos versiones con las que se prueba.
 2. **Claude Code 2.1.295 o más nuevo**, con la sesión iniciada. No hace falta clave de API: usa tu inicio de sesión normal de Claude Code.
 
    ```bash

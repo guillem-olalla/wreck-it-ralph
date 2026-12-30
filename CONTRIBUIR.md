@@ -23,7 +23,7 @@ Qué hace cada archivo está en su cabecera: léela antes de tocarlo y cámbiala
 
 ## Cómo se testea
 
-- `npm ci` y `npm test`. Necesita Node 22.13 o más y el Chromium de Playwright. En CI corre en Linux, macOS y Windows. Cada archivo tiene ocho minutos: si uno se cuelga, falla él y se dice cuál es. Un test que abre algo lo cierra en un `finally`, porque un servidor olvidado al fallar es lo que cuelga el archivo.
+- `npm ci` y `npm test`. Necesita Node 22 (22.13 o más) o Node 26, y el Chromium de Playwright. En CI corre en Linux, macOS y Windows, con los dos Node. Cada archivo tiene ocho minutos: si uno se cuelga, falla él y se dice cuál es. Un test que abre algo lo cierra en un `finally`, porque un servidor olvidado al fallar es lo que cuelga el archivo.
 - Los tests que lanzan el agente usan el Claude Code instalado contra una API de mentira (`test/api-falsa.mjs`): sin modelo, sin cuenta y sin gasto. Sin Claude Code se saltan, salvo con `EXIGE_CLAUDE=1`, que es como corre la CI.
 - `node banco/demostrar.mjs web-1` (y cada variante): cada guion falla con su fallo y pasa sin él, tres de tres. En CI corre por grupos, solo en Linux.
 - `test/mutacion.test.mjs` quita cada límite y comprueba que su test falla. Un límite nuevo entra con su línea ahí.
@@ -45,7 +45,12 @@ Qué hace cada archivo está en su cabecera: léela antes de tocarlo y cámbiala
 
 La nota puede ser optimista. Por qué, y cómo se cuenta, está en `mediciones/README.md`.
 
-**Las cifras son de `0bfccee`.** Después solo ha cambiado cómo se escribe el informe: tapa el correo de la cuenta. Lo que recibe el agente es lo mismo, y por eso no se ha vuelto a medir. Se ve con `git diff 0bfccee -- sistema/`, que solo toca `cierre.mjs` y añade `correo.mjs`. Para la próxima medición hay que congelar otro commit y ponerlo en `CONGELADO`, en `medir/orden.mjs`: hasta entonces `pasar` se niega a lanzar.
+**Las cifras son de `0bfccee`.** Después han cambiado dos cosas, y se ven con `git diff 0bfccee -- sistema/`:
+
+- **Cómo se escribe el informe:** tapa el correo de la cuenta (`cierre.mjs` y `correo.mjs`).
+- **Cómo se lanza el servicio con Node 25 o más nuevo:** `permisos.mjs` añade `--allow-net`, porque ahí `--permission` corta también la red y el servicio no arrancaba. Con Node 22 las opciones son las mismas que al medir.
+
+Lo que recibe el agente es lo mismo, y por eso no se ha vuelto a medir. Para la próxima medición hay que congelar otro commit y ponerlo en `CONGELADO`, en `medir/orden.mjs`: hasta entonces `pasar` se niega a lanzar.
 
 ## Cómo se mide
 

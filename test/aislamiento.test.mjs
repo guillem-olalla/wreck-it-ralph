@@ -3,11 +3,11 @@
 // agentes fuera del servicio lo cubren medir/telon.sh y medir/auditar.mjs (test/medir.test.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { barras } from '../sistema/enlace.mjs';
+import { barras, socketDe } from '../sistema/enlace.mjs';
 import { permisos, SISTEMA } from '../sistema/permisos.mjs';
 import { DELATA } from '../medir/auditar.mjs';
 
@@ -31,6 +31,18 @@ test('el servicio no puede leer el banco, ni directo ni con rodeos', () => {
     assert.ok(Object.keys(resto).length >= 12);
     for (const [c, r] of Object.entries(resto)) assert.equal(r, 'ERR_ACCESS_DENIED', c);
   } finally { rmSync(pasadas, { recursive: true, force: true }); }
+});
+
+// Desde Node 25, --permission corta también la red: sin --allow-net, el servicio se para al abrir su canal.
+test('con esos mismos permisos, el servicio abre su canal y arranca', async () => {
+  const pasadas = `${barras(realpathSync(mkdtempSync(`${tmpdir()}/pasadas-`)))}/`;
+  const s = spawn(process.execPath, [...permisos(pasadas), `${SISTEMA}servicio.mjs`, pasadas, socketDe(pasadas, 'canal')], { cwd: RAIZ, stdio: ['ignore', 'pipe', 'pipe'] });
+  const cerrado = new Promise((ok) => { s.once('close', ok); });
+  try {
+    let salida = ''; const listo = new Promise((ok) => { for (const c of [s.stdout, s.stderr]) c.on('data', (x) => { salida += x; if (salida.includes('servicio listo')) ok(); }); });
+    let reloj; await Promise.race([listo, cerrado, new Promise((ok) => { reloj = setTimeout(ok, 30000); })]); clearTimeout(reloj);
+    assert.match(salida, /servicio listo/);
+  } finally { s.kill(); await cerrado; rmSync(pasadas, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 });
 
 test('el sistema no nombra el banco: ni importa de él ni cita una ficha', () => {
