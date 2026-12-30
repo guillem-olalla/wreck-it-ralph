@@ -18,7 +18,7 @@ The full report it comes from is in [`ejemplo/informe/`](ejemplo/informe/informe
 
 You need a computer with Linux, macOS or Windows, and:
 
-1. **Node 22.13 or later**, from [nodejs.org](https://nodejs.org).
+1. **Node 22 (22.13 or later) or Node 26**, from [nodejs.org](https://nodejs.org). Those are the two versions it is tested with.
 2. **Claude Code 2.1.295 or later**, signed in. An API key is not required: it uses your normal Claude Code login.
 
    ```bash
