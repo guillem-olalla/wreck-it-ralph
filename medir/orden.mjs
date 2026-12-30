@@ -30,6 +30,7 @@ const LA_RESERVA = ['panaderia-1', 'biblioteca-1'], EL_BANCO = ['web-1', 'web-2'
 export const MEDIDAS = [
   { congelado: '0bfccee', rondas: { 'reserva-1': LA_RESERVA, 'reserva-2': LA_RESERVA, 'reserva-3': LA_RESERVA, 'banco-1': EL_BANCO } },
   { congelado: '67e0568', rondas: { 'reserva-4': LA_RESERVA, 'reserva-5': LA_RESERVA, 'reserva-6': LA_RESERVA, 'banco-2': EL_BANCO } },
+  { congelado: '0a0853f', rondas: { 'reserva-7': LA_RESERVA, 'reserva-8': LA_RESERVA, 'reserva-9': LA_RESERVA, 'banco-3': EL_BANCO } },
 ];
 export const CONGELADO = MEDIDAS.at(-1).congelado, RONDAS = Object.assign({}, ...MEDIDAS.map((m) => m.rondas));
 // Lo más que puede durar una pasada: su tope, los minutos de margen que se dan al agente para que acabe (`margen`, en

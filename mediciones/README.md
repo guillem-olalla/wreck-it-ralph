@@ -134,3 +134,13 @@ Escritas el 30-12-2026, antes de lanzar ninguna pasada.
 - **Con qué se compara:** las tres rondas de la reserva con `reserva-1`, `reserva-2` y `reserva-3`, y `banco-2` con `banco-1`.
 - **De dónde sale el cambio:** de la trampa T04, que ponía en rojo la CI de vez en cuando. No es una pista para el agente: vale para cualquier aplicación. La reserva no se ha mirado para hacerlo.
 - **Qué puede cambiar además del arreglo:** entre la versión anterior y esta, `sistema/` también cambió en cómo se escribe el informe y en cómo se lanza el servicio con Node 25 o más nuevo. Lo que recibe el agente solo cambia por el motor.
+
+## La medición de `0a0853f`: reglas escritas antes de medir
+
+Escritas el 30-12-2026, antes de lanzar ninguna de sus pasadas.
+
+- **Por qué hay otra el mismo día:** con la de `67e0568` ya en marcha se decidió arreglar un segundo fallo del motor. Si una respuesta empezaba enseguida y tardaba en completarse, también salía como rápida. La de `67e0568` se dejó terminar y se publica entera, pero no mide el código final.
+- **Qué cambia en `sistema/` desde `67e0568`:** `motor/limites.mjs` sabe qué respuestas siguen llegando y `motor/navegador.mjs` las espera. Ningún límite cambia.
+- **Qué se mide:** lo mismo que las otras dos veces. Son 12 pasadas, en este orden: `reserva-7`, `reserva-8`, `reserva-9` y `banco-3`, con el modelo, los topes y las reglas de «La medición con la orden única».
+- **Con qué se compara:** con la del 25-12-2026 (`0bfccee`), que es la última de una versión publicada. La de `67e0568` se enseña al lado.
+- **Las cifras de `67e0568` ya se conocían** al escribir esto, aún sin juzgar sus avisos. El segundo arreglo se hizo antes de verlas.
