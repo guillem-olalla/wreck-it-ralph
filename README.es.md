@@ -90,7 +90,7 @@ Cuenta en tu plan de Claude. Si tienes `ANTHROPIC_API_KEY` en tu entorno, Claude
 
 **El ejemplo:** la pasada guardada en `ejemplo/informe/` duró dos minutos y medio y gastó 24.000 tokens nuevos, 7000 de salida y 207.000 releídos de la caché. La tuya será distinta.
 
-**Una aplicación entera:** lo que más cuenta es el número de acciones. En las 12 pasadas medidas, con un tope de 450 acciones (lo que trae de serie), el agente tardó entre 5 y 7 minutos, y la comprobación final entre 1,5 y 4 más, que no gastan tokens. Cada pasada gastó entre 89.000 y 155.000 tokens nuevos y de salida, y entre 0,5 y 1,6 millones releídos de la caché. Son aplicaciones pequeñas: una más grande puede gastar más.
+**Una aplicación entera:** lo que más cuenta es el número de acciones. En las 12 pasadas de la última medición, con un tope de 450 acciones (lo que trae de serie), el agente tardó entre 4,5 y 7 minutos, y la comprobación final entre 1 y 3,5 más, que no gastan tokens. Cada pasada gastó entre 88.000 y 150.000 tokens nuevos y de salida, y entre 0,4 y 1,4 millones releídos de la caché. Son aplicaciones pequeñas: una más grande puede gastar más.
 
 Antes de empezar, la orden dice el modelo y los topes. Al acabar, los tokens. La comprobación final no usa modelo.
 
@@ -125,19 +125,29 @@ Con aplicaciones inventadas que llevan fallos metidos a propósito y trampas, qu
 
 | | Fallos encontrados | Falsas alarmas | Trampas en las que cayó |
 |---|---|---|---|
-| **Banco, una ronda** | **40 de 48** | 6 | 2 |
-| **Reserva, tres rondas** | **11, 12 y 11 de 16** | 1, 1 y 1 | 0, 0 y 0 |
+| **Banco, una ronda** | **38 de 48** | 13, sin confirmar | 1 |
+| **Reserva, tres rondas** | **13, 12 y 12 de 16** | 4, 3 y 2, sin confirmar | 0, 0 y 0 |
 
-En la reserva, tres de esos aciertos son flojos, uno por ronda: el guion da con un fallo grave, pero el aviso solo cuenta un síntoma menor. Sin ellos son 10, 11 y 10 de 16.
+- **Las falsas alarmas son provisionales.** Son avisos que el código no puede decidir, y cuentan como falsa alarma hasta que otra conversación confirme el veredicto propuesto. Si se confirman todos, quedan en 1 en el banco y ninguna en la reserva.
+- **En la reserva, tres de los aciertos son flojos,** uno por ronda: el guion da con un fallo grave, pero el aviso solo cuenta un síntoma menor. Sin ellos son 12, 11 y 11 de 16.
 
-**La versión anterior,** con el mismo banco, en tres rondas:
+**La medición anterior,** del 25-12-2026, con las mismas aplicaciones:
+
+| | Fallos encontrados | Falsas alarmas | Trampas en las que cayó |
+|---|---|---|---|
+| Banco, una ronda | 40 de 48 | 6 | 2 |
+| Reserva, tres rondas | 11, 12 y 11 de 16 | 1, 1 y 1 | 0, 0 y 0 |
+
+Para el agente, entre las dos solo cambia que el motor mide bien cuánto tarda una acción. Las diferencias son pequeñas y no bastan para decir si encuentra más o menos fallos.
+
+**Antes de la orden única,** con el mismo banco, en tres rondas:
 
 | | Fallos encontrados, de 48 | Falsas alarmas | Trampas en las que cayó |
 |---|---|---|---|
 | Pulsar al azar | 6, 8 y 7 | 4, 9 y 2 | 2, 2 y 2 |
-| El agente, versión anterior | 44, 40 y 40 | 3, 2 y 4 | 1, 1 y 1 |
+| El agente, primera versión | 44, 40 y 40 | 3, 2 y 4 | 1, 1 y 1 |
 
-Una sola ronda del banco no basta para decir si esta versión encuentra más o menos fallos que la anterior.
+Una sola ronda del banco no basta para decir si esta versión encuentra más o menos fallos que las anteriores.
 
 **La nota puede ser optimista.** El banco lo escribió la misma sesión que escribió la herramienta. La reserva la escribió otra, pero con un modelo de la misma familia que el agente, y también son de esa familia los que juzgaron los avisos que el código no puede decidir. Todas las rondas, también las malas, están en [`mediciones/`](mediciones/README.md).
 

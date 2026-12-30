@@ -52,6 +52,33 @@ test('la red cortada, con error y lenta, y vuelta a la normalidad', async () => 
   assert.equal(r.resultado, 'pasa', JSON.stringify(r).slice(0, 300));
   assert.equal((await correr(h, [{ a: 'red', modo: 'lenta', ms: 1200 }, P, { c: 'tarda_menos', ms: 1000 }], api)).resultado, 'falla');
 });
+// La carrera de la trampa T04, a propósito: la respuesta ya ha llegado entera y la página tarda 70 ms en pintarla. Quien mire
+// en ese hueco no ve peticiones y ve la página quieta desde el clic. Se repite porque el hueco no cae siempre igual.
+test('una acción lenta no se mide como rápida si se mira entre la respuesta y lo que pinta', { timeout: 60000 }, async () => {
+  const p = await pagina('<button onclick="fetch(\'/api/x\').then(r=>r.text()).then(t=>setTimeout(()=>{o.textContent=t},70))">Pedir</button><p id="o"></p>', { '/api/x': (_, res) => { setTimeout(() => res.end('ya'), 1200); } });
+  const una = async () => { const s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir(); try { await s.hacer({ a: 'ir', url: '/' }); return (await s.hacer({ a: 'pulsar', en: 'button "Pedir"' })).ms; } finally { await s.cerrar(); } };
+  try { const ms = []; for (let i = 0; i < 4; i++) ms.push(...await Promise.all([una(), una(), una()])); assert.ok(ms.every((x) => x >= 1200), `la respuesta tarda 1200 ms y dice ${ms.join(', ')}`); } finally { await p.cerrar(); }
+});
+test('una petición que no cambia nada de la pantalla no alarga lo que se dice que ha tardado', async () => {
+  const p = await pagina('<button onclick="o.textContent=\'ya\';fetch(\'/api/x\')">Ir</button><p id="o"></p>', { '/api/x': (_, res) => { setTimeout(() => res.end('ya'), 1200); } }), s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir();
+  try { await s.hacer({ a: 'ir', url: '/' }); const { ms } = await s.hacer({ a: 'pulsar', en: 'button "Ir"' }); assert.ok(ms < 1000, `ha pintado al momento y dice ${ms}`); } finally { await s.cerrar(); await p.cerrar(); }
+});
+// La respuesta empieza enseguida y su cuerpo tarda 2,5 segundos en llegar entero: hasta entonces no hay nada que pintar.
+const aTrozos = (cabeceras, ...despues) => (_, res) => { res.writeHead(200, cabeceras); res.write('a'); for (const [ms, f] of despues) setTimeout(() => f(res), ms); };
+test('una respuesta que empieza enseguida y tarda en completarse cuenta hasta que está entera y pintada', { timeout: 60000 }, async () => {
+  const p = await pagina('<button onclick="fetch(\'/api/x\').then(r=>r.text()).then(t=>setTimeout(()=>{o.textContent=t},70))">Pedir</button><p id="o"></p>', { '/api/x': aTrozos({}, [2500, (res) => res.end('ya')]) });
+  const una = async () => { const s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir(); try { await s.hacer({ a: 'ir', url: '/' }); const r = await s.hacer({ a: 'pulsar', en: 'button "Pedir"' }); return [r.ms, await s.pagina.locator('#o').innerText()]; } finally { await s.cerrar(); } };
+  try { for (let i = 0; i < 2; i++) for (const [ms, pone] of await Promise.all([una(), una(), una()])) { assert.ok(ms >= 2500, `tarda 2500 ms y dice ${ms}`); assert.equal(pone, 'aya'); } } finally { await p.cerrar(); }
+});
+test('una respuesta que el servidor corta a medias no deja la página cargando para siempre', async () => {
+  const p = await pagina('<button onclick="fetch(\'/api/x\').catch(()=>{})">Pedir</button><button onclick="o.textContent=\'ya\'">Otra</button><p id="o"></p>', { '/api/x': aTrozos({}, [600, (res) => res.destroy()]) }), s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir();
+  try { await s.hacer({ a: 'ir', url: '/' }); await s.hacer({ a: 'pulsar', en: 'button "Pedir"' }); const r = await s.hacer({ a: 'pulsar', en: 'button "Otra"' }); assert.ok(!r.cargando && r.ms < 1000, JSON.stringify(r)); } finally { await s.cerrar(); await p.cerrar(); }
+});
+test('no se espera por lo que nadie lee ni por un canal de avisos que no acaba nunca', { timeout: 60000 }, async () => {
+  const grande = 'x'.repeat(30e6), boton = (ruta) => `<button onclick="fetch('${ruta}').then(r=>{o.textContent=r.status})">${ruta.slice(1)}</button>`;
+  const p = await pagina(`${boton('/corta')}${boton('/enorme')}${boton('/avisos')}<p id="o"></p>`, { '/corta': (_, res) => res.end('ya'), '/enorme': (_, res) => res.end(grande), '/avisos': aTrozos({ 'content-type': 'text/event-stream' }) });
+  try { for (const x of ['corta', 'enorme', 'avisos']) { const s = await new Sesion({ navegador, url: p.url, tope: tope() }).abrir(); try { await s.hacer({ a: 'ir', url: '/' }); const desde = Date.now(), r = await s.hacer({ a: 'pulsar', en: `button "${x}"` }); assert.ok(!r.cargando && r.ms < 1000 && Date.now() - desde < 3500, `${x}: dice ${JSON.stringify(r)} y ha esperado ${Date.now() - desde} ms`); } finally { await s.cerrar(); } } } finally { await p.cerrar(); }
+});
 test('ve los errores sin capturar, los desbordes y las faltas de accesibilidad', async () => {
   const r = await Promise.all([correr('<script>setTimeout(()=>{throw new Error("pum")})</script>', [{ a: 'esperar', ms: 200 }, { c: 'sin_errores' }]), correr('<div style="width:2000px">x</div>', [{ c: 'sin_desborde' }]), correr('<main><h1>x</h1><input></main>', [{ c: 'axe', regla: 'label' }]), correr('<main><h1>x</h1><label>a<input></label></main>', [{ c: 'axe' }])]);
   assert.match(r[0].motivo, /pum/); assert.match(r[1].motivo, /se sale/); assert.match(r[2].motivo, /^label/); assert.equal(r[3].resultado, 'pasa', r[3].motivo);

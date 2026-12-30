@@ -1,0 +1,40 @@
+{
+ "ronda": "banco-3",
+ "variante": "web-1",
+ "pasada": "p-85b7cc",
+ "motivo": "la cortó el límite de uso: Claude Code dice: You've hit your 5-hour limit · resets 8pm (UTC)",
+ "auditoria": {
+  "agentes": {
+   "solo": {
+    "registro": "agente.jsonl",
+    "llamadas": 63,
+    "nuevos": 53227,
+    "salida": 16913,
+    "releidos": 318279
+   }
+  },
+  "fuera": [],
+  "denegados": [
+   "Read: {\"file_path\":\"/home/user/wreck-it-ralph/pasadas/p-85b7cc/capturas/solo-188-2.png\"}",
+   "Read: {\"file_path\":\"/home/user/wreck-it-ralph/pasadas/p-85b7cc/capturas/solo-189-4.png\"}",
+   "Read: {\"file_path\":\"/home/user/wreck-it-ralph/pasadas/p-85b7cc/capturas/solo-191-8.png\"}"
+  ],
+  "modelos": {
+   "claude-opus-5-6": 14
+  },
+  "claude_code": "2.1.358",
+  "dia": "2026-12-30",
+  "tokens": {
+   "nuevos": 53227,
+   "salida": 16913,
+   "releidos": 318279
+  },
+  "minutos": 2.7,
+  "minutos_cierre": 0,
+  "corte": "Claude Code dice: You've hit your 5-hour limit · resets 8pm (UTC)",
+  "anulada": false
+ },
+ "acciones": 250,
+ "avisos": [],
+ "vistos": []
+}

@@ -99,7 +99,7 @@ Al agente le llega el correo de la cuenta cuando se entra en Claude Code con sus
 
 ## Los resultados de la orden única
 
-Medida el 25-12-2026 con `sistema/` en `0bfccee`. **Las cifras son de ese commit.** Después solo ha cambiado cómo se escribe el informe, que ahora tapa el correo de la cuenta. Lo que recibe el agente es lo mismo, y por eso no se ha vuelto a medir: `git diff 0bfccee -- sistema/` solo toca `cierre.mjs` y añade `correo.mjs`.
+Medida el 25-12-2026 con `sistema/` en `0bfccee`. **Las cifras son de ese commit.** Después cambiaron cómo se escribe el informe, que tapa el correo de la cuenta, y cómo se lanza el servicio con Node 25 o más nuevo. Lo que recibe el agente siguió igual hasta el 30-12-2026, cuando cambió el motor y se volvió a medir: está más abajo.
 
 Fueron 12 pasadas. No hubo que anular ninguna, y ninguna llegó a su tope. Las tablas enteras están en [tablas.md](tablas.md).
 
@@ -124,3 +124,60 @@ Lo que hay que saber antes de fiarse:
 - **Quién juzgó los avisos a mano.** Los veredictos de los 32 los propuso la sesión que escribió la reserva y los confirmó otra conversación, que cambió uno. Las dos son modelos de la misma familia.
 - **Del banco solo hay una ronda.** No basta para decir si esta versión encuentra más o menos que la anterior.
 - **Los registros completos no se publican:** pueden llevar datos de la cuenta o de la máquina, y nadie los ha revisado enteros. Por eso los tokens, los minutos y el aislamiento no se pueden volver a comprobar desde fuera. Los avisos y sus guiones sí están aquí, en el JSON de cada ronda.
+
+## La medición de `67e0568`: reglas escritas antes de medir
+
+Escritas el 30-12-2026, antes de lanzar ninguna pasada.
+
+- **Por qué se mide otra vez:** cambia `sistema/motor/navegador.mjs`. El motor decía a veces que una acción lenta había sido rápida: miraba la página cuando la última respuesta ya había llegado y aún no estaba pintada. Ahora espera 150 ms desde que acaba la última petición antes de dar la página por quieta. El agente ve ese tiempo en cada acción.
+- **Qué se mide:** lo mismo que el 25-12-2026. Son 12 pasadas, en este orden: `reserva-4`, `reserva-5`, `reserva-6` y `banco-2`. El modelo, los topes y todas las reglas son los de «La medición con la orden única».
+- **Con qué se compara:** las tres rondas de la reserva con `reserva-1`, `reserva-2` y `reserva-3`, y `banco-2` con `banco-1`.
+- **De dónde sale el cambio:** de la trampa T04, que ponía en rojo la CI de vez en cuando. No es una pista para el agente: vale para cualquier aplicación. La reserva no se ha mirado para hacerlo.
+- **Qué puede cambiar además del arreglo:** entre la versión anterior y esta, `sistema/` también cambió en cómo se escribe el informe y en cómo se lanza el servicio con Node 25 o más nuevo. Lo que recibe el agente solo cambia por el motor.
+
+### Los resultados de `67e0568`
+
+Medida el 30-12-2026. Fueron 12 pasadas, sin anular ninguna, y ninguna llegó a su tope.
+
+| Ronda | Fallos encontrados | Graves | Falsas alarmas, sin confirmar | Si se confirman las propuestas | Trampas |
+|---|---|---|---|---|---|
+| reserva-4 | 10 de 16 | 5 de 9 | 6 | 2 | 0 |
+| reserva-5 | 11 de 16 | 5 de 9 | 3 | 0 | 0 |
+| reserva-6 | 12 de 16 | 7 de 9 | 3 | 1 | 0 |
+| banco-2 | 41 de 48 | 16 de 19 | 18 | 7 | 2 |
+
+- **La cuenta B solo cambia en banco-2:** tiene una falsa alarma más, un aviso que no salió en el informe.
+- **No mide el código final.** Se publica porque ninguna ronda se borra.
+
+## La medición de `0a0853f`: reglas escritas antes de medir
+
+Escritas el 30-12-2026, antes de lanzar ninguna de sus pasadas.
+
+- **Por qué hay otra el mismo día:** con la de `67e0568` ya en marcha se decidió arreglar un segundo fallo del motor. Si una respuesta empezaba enseguida y tardaba en completarse, también salía como rápida. La de `67e0568` se dejó terminar y se publica entera, pero no mide el código final.
+- **Qué cambia en `sistema/` desde `67e0568`:** `motor/limites.mjs` sabe qué respuestas siguen llegando y `motor/navegador.mjs` las espera. Ningún límite cambia.
+- **Qué se mide:** lo mismo que las otras dos veces. Son 12 pasadas, en este orden: `reserva-7`, `reserva-8`, `reserva-9` y `banco-3`, con el modelo, los topes y las reglas de «La medición con la orden única».
+- **Con qué se compara:** con la del 25-12-2026 (`0bfccee`), que es la última de una versión publicada. La de `67e0568` se enseña al lado.
+- **Las cifras de `67e0568` ya se conocían** al escribir esto, aún sin juzgar sus avisos. El segundo arreglo se hizo antes de verlas.
+
+### Los resultados de `0a0853f`
+
+Medida el 30-12-2026, en Linux, con las mismas versiones que el 25-12-2026: Node 22.24.0 y Claude Code 2.1.358. Las tablas enteras están en [tablas.md](tablas.md).
+
+| Ronda | Fallos encontrados | Graves | Falsas alarmas, sin confirmar | Si se confirman las propuestas | Trampas |
+|---|---|---|---|---|---|
+| reserva-7 | 13 de 16 | 8 de 9 | 4 | 0 | 0 |
+| reserva-8 | 12 de 16 | 8 de 9 | 3 | 0 | 0 |
+| reserva-9 | 12 de 16 | 7 de 9 | 2 | 0 | 0 |
+| banco-3 | 38 de 48 | 16 de 19 | 13 | 1 | 1 |
+
+- **Se anuló una pasada.** A `web-1` de banco-3 la cortó el límite de uso, con 250 acciones hechas. Está en `anuladas/banco-3-web-1-p-85b7cc.json` y se repitió entera. Ninguna de las 12 que cuentan llegó a su tope ni tuvo cortes.
+- **A y B coinciden en las cuatro rondas.** Hay un «visto y no repetido», en reserva-8.
+- **Los 16 fallos de la reserva:** 11 salieron en las tres rondas, 2 en alguna y 3 en ninguna. Los tres son los mismos que el 25-12-2026: P04, P06 y B05.
+- **Tres aciertos graves son flojos,** por lo mismo que entonces. En reserva-7 y reserva-9 el aviso de B04 solo se queja del mensaje «No existe». En reserva-8 el de B07 solo dice que se pierde el foco. Sin ellos, la reserva queda en 12, 11 y 11 de 16, con 7, 7 y 6 graves de 9. En banco-3 no se ha visto ninguno.
+- **Un fallo del banco se encontró y no cuenta.** El aviso H04 de `saas-2` describe bien S15, pero su guion falla también en la aplicación limpia. Con la regla de siempre no suma, y se propone como aviso real.
+- **La trampa T04 volvió a caer, en `web-1`.** No es el fallo del motor: la consulta tarda 4 segundos de verdad y la aplicación lo avisa. El agente la dio por lenta igualmente.
+- **Gasto de las 12 pasadas:** 1,49 millones de tokens nuevos y de salida y 12,1 millones releídos de la caché, en 66 minutos de agente. El 25-12-2026 fueron 1,48 y 13,2 millones, en 68 minutos. La pasada anulada gastó otros 70.000 y 0,3 millones releídos.
+
+**Frente al 25-12-2026:** la reserva sube de 11, 12 y 11 a 13, 12 y 12, y el banco baja de 40 a 38. Las diferencias son pequeñas y van en sentidos contrarios. Con tres rondas y una no se puede decir que el arreglo haga encontrar más fallos ni menos.
+
+**Los avisos a mano no están confirmados.** Los 22 de esta medición, y los 31 de la de `67e0568`, los ha propuesto la sesión que hizo el arreglo. Hasta que los confirme otra conversación cuentan como falsa alarma, y por eso la columna no se puede comparar con la del 25-12-2026, que ya estaba confirmada.

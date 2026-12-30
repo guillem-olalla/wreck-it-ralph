@@ -2,12 +2,13 @@
 //   node medir/tablas.mjs [carpeta con el registro de los subagentes]
 // Con la carpeta, guarda antes en mediciones/tiempos.json lo que trabajó cada agente (solo cuentas, nada de su texto).
 // Las rondas de la orden única van detrás, en sus propias tablas y con sus dos cuentas, A y B (medir/ronda.mjs): sus tokens y
-// minutos están en su JSON. La reserva va aparte del banco. Lo de antes no cambia porque haya rondas nuevas.
+// minutos están en su JSON. La reserva va aparte del banco, y cada versión de sistema/ aparte de las otras. Lo de antes no
+// cambia porque haya rondas nuevas.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { auditarAgente, minutosActivos } from './auditar.mjs';
 import { CorreoDentro, crearGuarda } from './guardar.mjs';
-import { RONDAS } from './orden.mjs';
+import { MEDIDAS } from './orden.mjs';
 import { cifras, cuentaA, wilson } from './ronda.mjs';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url)), M = `${RAIZ}mediciones/`, leer = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -104,8 +105,9 @@ export function textoDeTablas() {
 
   L.push('', '## Avisos juzgados a mano', '', 'Los que fallan también en la aplicación limpia, sin ningún fallo metido.', '', '| Aviso | Gravedad que le puso | Título | Veredicto | Motivo |', '|---|---|---|---|---|');
   for (const { r, j } of ultima) for (const x of Object.values(j.variantes)) for (const a of x.avisos.filter((y) => y.que === 'a mano' && y.informado)) { const q = aMano[`${r}/${x.variante}/${a.id}`]; L.push(`| ${r}/${x.variante}/${a.id} | ${a.gravedad} | ${String(a.titulo).replaceAll('|', '/')} | ${q?.es ?? 'sin juzgar'} | ${q?.porque ?? ''} |`); }
-  const nuevas = Object.keys(RONDAS).filter((r) => existsSync(`${M}${r}.json`)), grupo = (que) => nuevas.filter((r) => r.startsWith(que)).map((r) => leer(`${M}${r}.json`));
-  for (const [que, titulo] of [['reserva', 'La orden única: la reserva, que el tester no había visto'], ['banco', 'La orden única: el banco de siempre']]) { const g = grupo(que); if (g.length) L.push('', ...tablasDeLaOrden(titulo, g, aMano)); }
+  for (const [i, { congelado, rondas }] of MEDIDAS.entries()) for (const [que, titulo] of [['reserva', 'La orden única: la reserva, que el tester no había visto'], ['banco', 'La orden única: el banco de siempre']]) {
+    const g = Object.keys(rondas).filter((r) => r.startsWith(que) && existsSync(`${M}${r}.json`)).map((r) => leer(`${M}${r}.json`)); if (g.length) L.push('', ...tablasDeLaOrden(i ? `${titulo}, con \`sistema/\` en \`${congelado}\`` : titulo, g, aMano));
+  }
   return { texto: `${L.join('\n')}\n`, resumen: L.slice(4, 6 + todas.length + 4).join('\n') };
 }
 

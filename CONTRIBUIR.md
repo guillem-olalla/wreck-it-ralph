@@ -37,20 +37,17 @@ Qué hace cada archivo está en su cabecera: léela antes de tocarlo y cámbiala
 - **Una ficha o una trampa no se cambia después de medir** sin decirlo y explicar por qué en `mediciones/README.md`.
 - **`sistema/` congelado:** el commit congelado se cita en el PR. Si se cambia algo de esa carpeta, hay que medir otra vez. La única excepción es un cambio que solo toque cómo se escribe el informe, con los avisos ya comprobados, y nada de lo que recibe el agente ni de cómo se lanza o se comprueba. El PR lo demuestra citando el diff de `sistema/` desde el commit medido.
 
-**La última medición es del 25-12-2026,** con `sistema/` en `0bfccee`:
+**La última medición es del 30-12-2026,** con `sistema/` en `0a0853f`:
 
-- **Banco, una ronda:** 40 fallos de 48, 6 falsas alarmas y 2 trampas.
-- **Reserva, tres rondas:** 11, 12 y 11 fallos de 16, 1 falsa alarma en cada una y ninguna trampa. Tres aciertos son flojos, uno por ronda; sin ellos son 10, 11 y 10.
-- **Versión anterior, tres rondas del banco:** 44, 40 y 40 de 48. Con una sola ronda de la nueva no se puede decir si mejora o empeora.
+- **Banco, una ronda:** 38 fallos de 48, 13 falsas alarmas sin confirmar y 1 trampa.
+- **Reserva, tres rondas:** 13, 12 y 12 fallos de 16; 4, 3 y 2 falsas alarmas sin confirmar, y ninguna trampa. Tres aciertos son flojos, uno por ronda; sin ellos son 12, 11 y 11.
+- **Las falsas alarmas son provisionales:** cuentan los 22 avisos con veredicto propuesto en `mediciones/a-mano.json` y sin confirmar (`sin_confirmar`). Si se confirman todos, quedan en 1 en el banco y ninguna en la reserva.
+- **La del 25-12-2026** (`0bfccee`): 40 de 48 en el banco, con 6 falsas alarmas y 2 trampas; 11, 12 y 11 de 16 en la reserva, con 1 falsa alarma en cada una.
+- **Antes de la orden única, tres rondas del banco:** 44, 40 y 40 de 48. Con una sola ronda de cada versión nueva no se puede decir si mejora o empeora.
 
 La nota puede ser optimista. Por qué, y cómo se cuenta, está en `mediciones/README.md`.
 
-**Las cifras son de `0bfccee`.** Después han cambiado dos cosas, y se ven con `git diff 0bfccee -- sistema/`:
-
-- **Cómo se escribe el informe:** tapa el correo de la cuenta (`cierre.mjs` y `correo.mjs`).
-- **Cómo se lanza el servicio con Node 25 o más nuevo:** `permisos.mjs` añade `--allow-net`, porque ahí `--permission` corta también la red y el servicio no arrancaba. Con Node 22 las opciones son las mismas que al medir.
-
-Lo que recibe el agente es lo mismo, y por eso no se ha vuelto a medir. Para la próxima medición hay que congelar otro commit y ponerlo en `CONGELADO`, en `medir/orden.mjs`: hasta entonces `pasar` se niega a lanzar.
+**Las cifras son de `0a0853f`,** y `git diff 0a0853f -- sistema/` sale vacío. Para la próxima medición hay que congelar otro commit y añadirlo al final de `MEDIDAS`, en `medir/orden.mjs`, con rondas de nombre nuevo: hasta entonces `pasar` se niega a lanzar.
 
 ## Cómo se mide
 
