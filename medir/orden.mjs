@@ -3,7 +3,8 @@
 //   node medir/orden.mjs anular <ronda> <motivo>                  anula la que se quedó a medias o parada, y la deja para repetir
 //   node medir/orden.mjs aceptar <ronda>                          da por buena la que se quedó parada, si quien la mira dice que cuenta
 //   node medir/orden.mjs estado                                   qué hay hecho y qué falta
-// Las rondas y su orden están en RONDAS. Una ronda no empieza hasta que la anterior está corregida. Antes de lanzar se
+// Las rondas y su orden están en MEDIDAS, por versión de sistema/. Una ronda no empieza
+// hasta que la anterior está corregida. Antes de lanzar se
 // comprueba que sistema/ es el congelado y que banco/ y medir/ son los que se revisaron (--revisado), sin cambios locales.
 // Una pasada tiene que caber entera en un día de Madrid: si podría cruzar la medianoche, se espera a que pase y se dice; si
 // aun así la cruza, se para. `pasar` puede tardar por eso más de hora y media en lanzar la siguiente.
@@ -23,9 +24,14 @@ import { diaDeMadrid, hastaMedianoche, horaDeMadrid } from './dias.mjs';
 import { CorreoDentro, crearGuarda, MEDICIONES } from './guardar.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url)), leer = (f) => JSON.parse(readFileSync(f, 'utf8'));
-export const CONGELADO = '0bfccee', TOPES = { acciones: 450, minutos: 60 };
+export const TOPES = { acciones: 450, minutos: 60 };
 const LA_RESERVA = ['panaderia-1', 'biblioteca-1'], EL_BANCO = ['web-1', 'web-2', 'movil-1', 'movil-2', 'saas-1', 'saas-2'];
-export const RONDAS = { 'reserva-1': LA_RESERVA, 'reserva-2': LA_RESERVA, 'reserva-3': LA_RESERVA, 'banco-1': EL_BANCO };
+// Una medición por cada versión congelada de sistema/. Las anteriores se quedan: sus rondas no se pisan ni se vuelven a lanzar.
+export const MEDIDAS = [
+  { congelado: '0bfccee', rondas: { 'reserva-1': LA_RESERVA, 'reserva-2': LA_RESERVA, 'reserva-3': LA_RESERVA, 'banco-1': EL_BANCO } },
+  { congelado: '67e0568', rondas: { 'reserva-4': LA_RESERVA, 'reserva-5': LA_RESERVA, 'reserva-6': LA_RESERVA, 'banco-2': EL_BANCO } },
+];
+export const CONGELADO = MEDIDAS.at(-1).congelado, RONDAS = Object.assign({}, ...MEDIDAS.map((m) => m.rondas));
 // Lo más que puede durar una pasada: su tope, los minutos de margen que se dan al agente para que acabe (`margen`, en
 // sistema/agente.mjs), el tope de la comprobación y un poco para arrancar y cerrar.
 export const MARGEN = 3, HOLGURA = 5, duraComoMucho = (minutos) => (minutos + MARGEN + TOPE.minutos + HOLGURA) * 60000;

@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const base = realpathSync(mkdtempSync(path.join(tmpdir(), 'medir-t-'))); process.env.TESTER_PASADAS = `${base}/pasadas/`;    // antes de cargar nada que lo lea
 const { apiFalsa, entornoFalso, personaCompleta, SIN_CLAUDE } = await import('./api-falsa.mjs');
-const { auditarPasada } = await import('../medir/auditar.mjs'), { comoAcabo, comprobarCongelado, crearMedida, RONDAS, TOPES } = await import('../medir/orden.mjs');
+const { auditarPasada } = await import('../medir/auditar.mjs'), { comoAcabo, comprobarCongelado, CONGELADO, crearMedida, MEDIDAS, RONDAS, TOPES } = await import('../medir/orden.mjs');
 const { cifras, corregirRonda, cuentaA } = await import('../medir/ronda.mjs'), { reparto, tablasDeLaOrden, textoDeTablas } = await import('../medir/tablas.mjs');
 const { crearGuarda } = await import('../medir/guardar.mjs'), { HERRAMIENTA } = await import('../sistema/enlace.mjs'), { leerBanco } = await import('../banco/fabrica.mjs');
 const { mediodiaDe } = await import('../medir/dias.mjs');
@@ -122,4 +122,4 @@ test('las tablas de la orden: A y B por ronda, y cuántos fallos salieron en tod
   assert.equal(cuentaA({ variantes: {} }), null, 'las rondas de antes no tienen cuenta A');
 });
 test('las cifras de las rondas anteriores salen idénticas', () => { assert.equal(textoDeTablas().texto, readFileSync(new URL('mediciones/tablas.md', RAIZ), 'utf8').replaceAll('\r\n', '\n')); });
-test('las rondas y los topes son los acordados', () => { assert.deepEqual(Object.keys(RONDAS), ['reserva-1', 'reserva-2', 'reserva-3', 'banco-1']); assert.equal(Object.values(RONDAS).flat().length, 12); assert.deepEqual(TOPES, { acciones: 450, minutos: 60 }); });
+test('las rondas y los topes son los acordados', () => { assert.deepEqual(MEDIDAS.map((m) => Object.keys(m.rondas)), [['reserva-1', 'reserva-2', 'reserva-3', 'banco-1'], ['reserva-4', 'reserva-5', 'reserva-6', 'banco-2']]); for (const m of MEDIDAS) assert.equal(Object.values(m.rondas).flat().length, 12); assert.deepEqual([CONGELADO, Object.keys(RONDAS).length], [MEDIDAS.at(-1).congelado, 8], 'una ronda no puede repetir nombre'); assert.deepEqual(TOPES, { acciones: 450, minutos: 60 }); });

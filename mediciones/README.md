@@ -124,3 +124,13 @@ Lo que hay que saber antes de fiarse:
 - **Quién juzgó los avisos a mano.** Los veredictos de los 32 los propuso la sesión que escribió la reserva y los confirmó otra conversación, que cambió uno. Las dos son modelos de la misma familia.
 - **Del banco solo hay una ronda.** No basta para decir si esta versión encuentra más o menos que la anterior.
 - **Los registros completos no se publican:** pueden llevar datos de la cuenta o de la máquina, y nadie los ha revisado enteros. Por eso los tokens, los minutos y el aislamiento no se pueden volver a comprobar desde fuera. Los avisos y sus guiones sí están aquí, en el JSON de cada ronda.
+
+## La medición de `67e0568`: reglas escritas antes de medir
+
+Escritas el 30-12-2026, antes de lanzar ninguna pasada.
+
+- **Por qué se mide otra vez:** cambia `sistema/motor/navegador.mjs`. El motor decía a veces que una acción lenta había sido rápida: miraba la página cuando la última respuesta ya había llegado y aún no estaba pintada. Ahora espera 150 ms desde que acaba la última petición antes de dar la página por quieta. El agente ve ese tiempo en cada acción.
+- **Qué se mide:** lo mismo que el 25-12-2026. Son 12 pasadas, en este orden: `reserva-4`, `reserva-5`, `reserva-6` y `banco-2`. El modelo, los topes y todas las reglas son los de «La medición con la orden única».
+- **Con qué se compara:** las tres rondas de la reserva con `reserva-1`, `reserva-2` y `reserva-3`, y `banco-2` con `banco-1`.
+- **De dónde sale el cambio:** de la trampa T04, que ponía en rojo la CI de vez en cuando. No es una pista para el agente: vale para cualquier aplicación. La reserva no se ha mirado para hacerlo.
+- **Qué puede cambiar además del arreglo:** entre la versión anterior y esta, `sistema/` también cambió en cómo se escribe el informe y en cómo se lanza el servicio con Node 25 o más nuevo. Lo que recibe el agente solo cambia por el motor.
