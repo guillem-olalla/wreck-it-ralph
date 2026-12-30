@@ -2,7 +2,8 @@
 //   - exigirLocal: solo direcciones de esta máquina. Se usa al arrancar y dentro de la puerta.
 //   - Puerta: el proxy por el que va TODO el tráfico de una sesión del navegador (páginas, service workers,
 //     websockets). Solo deja pasar lo que va a la copia que se prueba y a los puertos que la persona haya añadido, y
-//     rechaza y apunta el resto. Cada navegación que se pide pasa antes por la misma regla. También simula la red lenta, cortada o con error.
+//     rechaza y apunta el resto. Cada navegación que se pide pasa antes por la misma regla. También simula la red lenta, cortada o con error,
+//     y sabe qué respuestas siguen llegando (`llegando`): el navegador no lo dice si la aplicación no lee el cuerpo.
 //   - Tope: acciones y tiempo máximos de una pasada. Se cuenta antes de actuar, así que nunca se pasa.
 // test/limites.test.mjs prueba cada uno, y test/mutacion.mjs comprueba que esa prueba falla si se quita el control.
 import http from 'node:http';
@@ -50,11 +51,14 @@ const NORMAL = { modo: 'normal' };
 // localhost, 127.0.0.1 y [::1] son la misma máquina: lo que distingue a una aplicación de otra es el puerto.
 const LA_MISMA = new Set(['localhost', '127.0.0.1', '[::1]']), puertoDe = (url) => Number(url.port || (url.protocol === 'https:' ? 443 : 80));
 
+// Lo que no se espera a que acabe: un canal de avisos no acaba nunca y una descarga no se pinta.
+const SIN_FINAL = (r) => /^text\/event-stream/i.test(r.headers['content-type'] ?? '') || /^attachment/i.test(r.headers['content-disposition'] ?? ''), PARADA = 400;
+
 // `url` es la de la copia y `puertos`, los que ha añadido la persona. Sin copia no pasa nada. `alBloquear(puerto)` se llama
 // cuando algo pide un puerto local que no está, para poder decirlo.
 export class Puerta {
   constructor({ url, puertos = [], alBloquear = () => {} } = {}) {
-    this.red = NORMAL; this.bloqueadas = []; this.conexiones = new Set(); this.copia = url ? exigirLocal(url) : null; this.puertos = new Set(puertos); this.alBloquear = alBloquear;
+    this.red = NORMAL; this.bloqueadas = []; this.conexiones = new Set(); this.respuestas = new Set(); this.ultimoFinal = 0; this.copia = url ? exigirLocal(url) : null; this.puertos = new Set(puertos); this.alBloquear = alBloquear;
   }
 
   admite(url) {
@@ -84,6 +88,16 @@ export class Puerta {
   ponerRed(red) { this.red = red ?? NORMAL; }
   #afecta(ruta) { return this.red.modo !== 'normal' && (!this.red.ruta || ruta.includes(this.red.ruta)); }
 
+  // Si alguna respuesta sigue llegando. Una que el navegador ha dejado de leer no cuenta: la aplicación no quiere su cuerpo.
+  llegando() { return [...this.respuestas].some((x) => !(x.res.writableNeedDrain && Date.now() - x.movida > PARADA)); }
+  #seguir(r, res) {
+    if (SIN_FINAL(r)) return;
+    const x = { res, movida: Date.now() }; this.respuestas.add(x);
+    r.on('data', () => { x.movida = Date.now(); });
+    const fin = () => { if (this.respuestas.delete(x)) this.ultimoFinal = Date.now(); };
+    res.on('close', fin); r.on('close', () => { if (!r.complete) fin(); });      // o el servidor la ha cortado a medias
+  }
+
   #permitida(direccion) {
     try { return this.exigir(direccion); } catch { this.bloqueadas.push(String(direccion).slice(0, 200)); return null; }
   }
@@ -102,7 +116,7 @@ export class Puerta {
       const cabeceras = { ...pet.headers };
       delete cabeceras['proxy-connection'];
       const destino = http.request({ host: url.hostname.replace(/^\[|\]$/g, ''), port: url.port || 80, method: pet.method,
-        path: url.pathname + url.search, headers: cabeceras }, (r) => { res.writeHead(r.statusCode, r.rawHeaders); r.pipe(res); });
+        path: url.pathname + url.search, headers: cabeceras }, (r) => { res.writeHead(r.statusCode, r.rawHeaders); this.#seguir(r, res); r.pipe(res); });
       destino.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
       res.on('close', () => destino.destroy());
       pet.pipe(destino);
