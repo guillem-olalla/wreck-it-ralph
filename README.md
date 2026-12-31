@@ -125,10 +125,10 @@ With made-up applications that have bugs put in on purpose, and traps, which loo
 
 | | Bugs found | False alarms | Traps it fell for |
 |---|---|---|---|
-| **Test bench, one round** | **38 of 48** | 13, unconfirmed | 1 |
-| **Reserve, three rounds** | **13, 12 and 12 of 16** | 4, 3 and 2, unconfirmed | 0, 0 and 0 |
+| **Test bench, one round** | **38 of 48** | 1 | 1 |
+| **Reserve, three rounds** | **13, 12 and 12 of 16** | 0, 0 and 0 | 0, 0 and 0 |
 
-- **The false alarms are provisional.** They are reports that code can't decide, and each one counts as a false alarm until another conversation confirms its proposed verdict. If all of them are confirmed, 1 is left on the test bench and none in the reserve.
+- **Code can't decide 22 of the reports,** so they were judged by hand. One conversation proposed each verdict and another judged them without seeing the proposals. They agreed on all 22: 21 are real bugs that nobody put in on purpose, or that the script didn't pin down, and 1 is a false alarm.
 - **In the reserve, three of the finds are weak,** one per round: the script hits a serious bug, but the report only describes a minor symptom of it. Without them it's 12, 11 and 11 of 16.
 
 **The previous measurement,** from 2026-12-25, on the same applications:

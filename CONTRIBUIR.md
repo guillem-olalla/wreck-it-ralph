@@ -39,9 +39,9 @@ Qué hace cada archivo está en su cabecera: léela antes de tocarlo y cámbiala
 
 **La última medición es del 30-12-2026,** con `sistema/` en `0a0853f`:
 
-- **Banco, una ronda:** 38 fallos de 48, 13 falsas alarmas sin confirmar y 1 trampa.
-- **Reserva, tres rondas:** 13, 12 y 12 fallos de 16; 4, 3 y 2 falsas alarmas sin confirmar, y ninguna trampa. Tres aciertos son flojos, uno por ronda; sin ellos son 12, 11 y 11.
-- **Las falsas alarmas son provisionales:** cuentan los 22 avisos con veredicto propuesto en `mediciones/a-mano.json` y sin confirmar (`sin_confirmar`). Si se confirman todos, quedan en 1 en el banco y ninguna en la reserva.
+- **Banco, una ronda:** 38 fallos de 48, 1 falsa alarma y 1 trampa.
+- **Reserva, tres rondas:** 13, 12 y 12 fallos de 16, sin falsas alarmas ni trampas. Tres aciertos son flojos, uno por ronda; sin ellos son 12, 11 y 11.
+- **Los avisos a mano ya están confirmados.** Otra conversación juzgó a ciegas los 22 de esta medición y coincidió en todos. Están en `mediciones/a-mano.json`.
 - **La del 25-12-2026** (`0bfccee`): 40 de 48 en el banco, con 6 falsas alarmas y 2 trampas; 11, 12 y 11 de 16 en la reserva, con 1 falsa alarma en cada una.
 - **Antes de la orden única, tres rondas del banco:** 44, 40 y 40 de 48. Con una sola ronda de cada versión nueva no se puede decir si mejora o empeora.
 
