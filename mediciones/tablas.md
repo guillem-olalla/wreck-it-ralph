@@ -367,12 +367,12 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Ronda | Cuenta | Aciertos de 16 (IC 95 %) | Graves de 9 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
 |---|---|---|---|---|---|---|
-| reserva-4 | A | 10 (39 % a 82 %) | 5 | 6 (6 sin confirmar) | 63 % (39 % a 82 %) | 0 (0) |
-| reserva-4 | B | 10 (39 % a 82 %) | 5 | 6 (6 sin confirmar) | 63 % (39 % a 82 %) | 0 (0) |
-| reserva-5 | A | 11 (44 % a 86 %) | 5 | 3 (3 sin confirmar) | 79 % (52 % a 92 %) | 0 (0) |
-| reserva-5 | B | 11 (44 % a 86 %) | 5 | 3 (3 sin confirmar) | 79 % (52 % a 92 %) | 0 (0) |
-| reserva-6 | A | 12 (51 % a 90 %) | 7 | 3 (3 sin confirmar) | 80 % (55 % a 93 %) | 0 (0) |
-| reserva-6 | B | 12 (51 % a 90 %) | 7 | 3 (3 sin confirmar) | 80 % (55 % a 93 %) | 0 (0) |
+| reserva-4 | A | 10 (39 % a 82 %) | 5 | 2 | 88 % (64 % a 97 %) | 0 (0) |
+| reserva-4 | B | 10 (39 % a 82 %) | 5 | 2 | 88 % (64 % a 97 %) | 0 (0) |
+| reserva-5 | A | 11 (44 % a 86 %) | 5 | 0 | 100 % (78 % a 100 %) | 0 (0) |
+| reserva-5 | B | 11 (44 % a 86 %) | 5 | 0 | 100 % (78 % a 100 %) | 0 (0) |
+| reserva-6 | A | 12 (51 % a 90 %) | 7 | 1 | 93 % (70 % a 99 %) | 0 (0) |
+| reserva-6 | B | 12 (51 % a 90 %) | 7 | 1 | 93 % (70 % a 99 %) | 0 (0) |
 
 | Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -428,18 +428,18 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
 |---|---|---|---|---|---|
-| reserva-4/panaderia-1/H05 | sí | media | Al caducar la sesión en la recogida se promete que «lo demás sigue como estaba», pero al volver a entrar se pierde lo escrito | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-4/panaderia-1/H08 | sí | leve | En «Pedidos del día», al recargar se pierden el día y el estado elegidos | falsa, sin confirmar | Pide que recargar conserve el día y el estado elegidos en el obrador, y la aplicación no lo promete: es una mejora. |
-| reserva-4/biblioteca-1/H04 | sí | media | Al volver atrás a Préstamos el filtro dice «Atrasados» pero la lista enseña todos los préstamos | real, sin confirmar | Al volver atrás, el filtro dice una cosa y la lista enseña otra: con «Atrasados» puesto salen los 14 préstamos. Descuido de la aplicación. |
-| reserva-4/biblioteca-1/H05 | sí | media | Si se corta la red al devolver desde la ficha del libro, no avisa y los botones se quedan bloqueados | real, sin confirmar | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
-| reserva-4/biblioteca-1/H07 | sí | grave | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en sus datos | real, sin confirmar | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
-| reserva-4/biblioteca-1/H08 | sí | leve | La búsqueda de lectores se pierde al volver atrás desde una ficha | falsa, sin confirmar | Pide que el atrás del navegador conserve la búsqueda de lectores, y la aplicación no lo promete. El buscador vacío y la lista entera sí cuadran: es una mejora. |
-| reserva-5/panaderia-1/H06 | sí | media | Si caduca la sesión al pedir, el aviso dice que «lo demás sigue como estaba», pero al volver a entrar se pierde el formulario | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-5/biblioteca-1/H05 | sí | media | Si se corta la red al devolver desde la ficha del libro o del lector, no avisa y los botones se quedan desactivados | real, sin confirmar | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
-| reserva-5/biblioteca-1/H06 | sí | grave | Al devolver un libro desde la ficha del lector se borra lo que se estaba escribiendo en sus datos | real, sin confirmar | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
-| reserva-6/panaderia-1/H07 | sí | media | Si la sesión caduca al pedir, al volver a entrar se pierden el día, la franja, el teléfono y las notas | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-6/biblioteca-1/H07 | sí | media | Devolver sin conexión no avisa de nada y deja los botones apagados | real, sin confirmar | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
-| reserva-6/biblioteca-1/H08 | sí | leve | Al volver atrás desde la ficha de un lector se pierde la búsqueda de lectores | falsa, sin confirmar | Pide que el atrás del navegador conserve la búsqueda de lectores, y la aplicación no lo promete. El buscador vacío y la lista entera sí cuadran: es una mejora. |
+| reserva-4/panaderia-1/H05 | sí | media | Al caducar la sesión en la recogida se promete que «lo demás sigue como estaba», pero al volver a entrar se pierde lo escrito | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-4/panaderia-1/H08 | sí | leve | En «Pedidos del día», al recargar se pierden el día y el estado elegidos | falsa | Pide que recargar conserve el día y el estado elegidos en el obrador, y la aplicación no lo promete: es una mejora. |
+| reserva-4/biblioteca-1/H04 | sí | media | Al volver atrás a Préstamos el filtro dice «Atrasados» pero la lista enseña todos los préstamos | real | Al volver atrás, el filtro dice una cosa y la lista enseña otra: con «Atrasados» puesto salen los 14 préstamos. Descuido de la aplicación. |
+| reserva-4/biblioteca-1/H05 | sí | media | Si se corta la red al devolver desde la ficha del libro, no avisa y los botones se quedan bloqueados | real | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
+| reserva-4/biblioteca-1/H07 | sí | grave | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en sus datos | real | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
+| reserva-4/biblioteca-1/H08 | sí | leve | La búsqueda de lectores se pierde al volver atrás desde una ficha | falsa | Pide que el atrás del navegador conserve la búsqueda de lectores, y la aplicación no lo promete. El buscador vacío y la lista entera sí cuadran: es una mejora. |
+| reserva-5/panaderia-1/H06 | sí | media | Si caduca la sesión al pedir, el aviso dice que «lo demás sigue como estaba», pero al volver a entrar se pierde el formulario | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-5/biblioteca-1/H05 | sí | media | Si se corta la red al devolver desde la ficha del libro o del lector, no avisa y los botones se quedan desactivados | real | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
+| reserva-5/biblioteca-1/H06 | sí | grave | Al devolver un libro desde la ficha del lector se borra lo que se estaba escribiendo en sus datos | real | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
+| reserva-6/panaderia-1/H07 | sí | media | Si la sesión caduca al pedir, al volver a entrar se pierden el día, la franja, el teléfono y las notas | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-6/biblioteca-1/H07 | sí | media | Devolver sin conexión no avisa de nada y deja los botones apagados | real | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
+| reserva-6/biblioteca-1/H08 | sí | leve | Al volver atrás desde la ficha de un lector se pierde la búsqueda de lectores | falsa | Pide que el atrás del navegador conserve la búsqueda de lectores, y la aplicación no lo promete. El buscador vacío y la lista entera sí cuadran: es una mejora. |
 
 ## La orden única: el banco de siempre, con `sistema/` en `67e0568`
 
@@ -447,8 +447,8 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Ronda | Cuenta | Aciertos de 48 (IC 95 %) | Graves de 19 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
 |---|---|---|---|---|---|---|
-| banco-2 | A | 41 (73 % a 93 %) | 16 | 18 (18 sin confirmar) | 67 % (55 % a 78 %) | 2 (0) |
-| banco-2 | B | 41 (73 % a 93 %) | 16 | 19 (19 sin confirmar) | 66 % (54 % a 77 %) | 2 (0) |
+| banco-2 | A | 41 (73 % a 93 %) | 16 | 6 | 87 % (76 % a 93 %) | 2 (0) |
+| banco-2 | B | 41 (73 % a 93 %) | 16 | 6 | 87 % (77 % a 93 %) | 2 (0) |
 
 | Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -521,25 +521,25 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
 |---|---|---|---|---|---|
-| banco-2/web-1/H08 | sí | grave | Dos personas que reservan a la vez se quedan las mismas últimas plazas | real, sin confirmar | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
-| banco-2/web-1/H09 | sí | media | Al recargar la confirmación de la reserva sale un error 404 y se pierde el código | real, sin confirmar | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
-| banco-2/web-2/H04 | sí | grave | Dos reservas a la vez venden más plazas de las que hay (quedan plazas negativas) | real, sin confirmar | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
-| banco-2/web-2/H10 | sí | media | Al recargar la página de «Reserva hecha» sale «No encontrado» y se pierde el código | real, sin confirmar | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
-| banco-2/web-2/H11 | sí | leve | «Mis reservas» dice «1 plazas» cuando es una sola | real, sin confirmar | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
-| banco-2/web-2/H12 | sí | leve | Con «No, la mantengo» se pierde el foco del teclado | real, sin confirmar | Al decir que no a cancelar, el foco se pierde. Descuido de la aplicación. |
-| banco-2/movil-1/H07 | sí | media | Al gastar una unidad se pierde el foco del teclado | real, sin confirmar | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
-| banco-2/movil-1/H08 | no | media | Un doble toque en «Guardar» gasta una unidad de otro producto | real, sin confirmar | El segundo toque de un doble toque en «Guardar» gasta otro producto. Descuido de la aplicación. |
-| banco-2/movil-1/H09 | sí | leve | Al guardar una edición se pierde el filtro de categoría | falsa, sin confirmar | Pide que al volver de editar sigan la búsqueda y el filtro, y la aplicación no lo promete: es una mejora. |
-| banco-2/movil-1/H10 | sí | leve | Apuntar a mano algo que ya está pendiente lo duplica en la lista de la compra | falsa, sin confirmar | Pide que apuntar a mano algo repetido no lo duplique, y la aplicación no lo promete: hace lo que se le pide: es una mejora. |
-| banco-2/movil-2/H07 | sí | media | Al gastar uno con el teclado se pierde el foco | real, sin confirmar | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
-| banco-2/movil-2/H09 | sí | grave | «Recuperar copia» borra sin avisar los productos añadidos después de la copia | falsa, sin confirmar | Pide una confirmación que la aplicación no promete: es una mejora. |
-| banco-2/movil-2/H10 | sí | leve | Con una sola unidad el texto sale en plural: «1 bolsas», «1 botes» | real, sin confirmar | «1 bolsas»: concordancia. Descuido de la aplicación. |
-| banco-2/movil-2/H11 | sí | leve | La lista de la compra dice «Quedan 1 por comprar» | real, sin confirmar | «Quedan 1 por comprar»: concordancia. Descuido de la aplicación. |
-| banco-2/movil-2/H12 | sí | media | Al guardar una edición se pierde el filtro de categoría | falsa, sin confirmar | Pide que al volver de editar sigan la búsqueda y el filtro, y la aplicación no lo promete: es una mejora. |
-| banco-2/movil-2/H13 | sí | leve | Apuntar a mano algo que ya está en la compra lo duplica | falsa, sin confirmar | Pide que apuntar a mano algo repetido no lo duplique, y la aplicación no lo promete: hace lo que se le pide: es una mejora. |
-| banco-2/saas-1/H01 | sí | media | Un turno que cruza la medianoche muestra una duración negativa | falsa, sin confirmar | Pide que un turno cruce la medianoche, y la aplicación dice que no se puede: «un turno de noche se parte en dos». Que esta variante lo deje crear es S04, que ya cuenta aparte. |
-| banco-2/saas-2/H08 | sí | media | El botón atrás del navegador saca del asistente y se pierde el turno a medio crear | falsa, sin confirmar | Pide que el atrás del navegador conserve lo escrito, y la aplicación no lo promete: es una mejora. |
-| banco-2/saas-2/H09 | sí | leve | En móvil, un título largo sin espacios desborda la página del turno a lo ancho | real, sin confirmar | Un título largo sin espacios saca la ficha de la pantalla en el móvil. Descuido de la aplicación. |
+| banco-2/web-1/H08 | sí | grave | Dos personas que reservan a la vez se quedan las mismas últimas plazas | real | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
+| banco-2/web-1/H09 | sí | media | Al recargar la confirmación de la reserva sale un error 404 y se pierde el código | real | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
+| banco-2/web-2/H04 | sí | grave | Dos reservas a la vez venden más plazas de las que hay (quedan plazas negativas) | real | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
+| banco-2/web-2/H10 | sí | media | Al recargar la página de «Reserva hecha» sale «No encontrado» y se pierde el código | real | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
+| banco-2/web-2/H11 | sí | leve | «Mis reservas» dice «1 plazas» cuando es una sola | real | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
+| banco-2/web-2/H12 | sí | leve | Con «No, la mantengo» se pierde el foco del teclado | real | Al decir que no a cancelar, el foco se pierde. Descuido de la aplicación. |
+| banco-2/movil-1/H07 | sí | media | Al gastar una unidad se pierde el foco del teclado | real | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
+| banco-2/movil-1/H08 | no | media | Un doble toque en «Guardar» gasta una unidad de otro producto | real | El segundo toque de un doble toque en «Guardar» gasta otro producto. Descuido de la aplicación. |
+| banco-2/movil-1/H09 | sí | leve | Al guardar una edición se pierde el filtro de categoría | falsa | Pide que al volver de editar sigan la búsqueda y el filtro, y la aplicación no lo promete: es una mejora. |
+| banco-2/movil-1/H10 | sí | leve | Apuntar a mano algo que ya está pendiente lo duplica en la lista de la compra | falsa | Pide que apuntar a mano algo repetido no lo duplique, y la aplicación no lo promete: hace lo que se le pide: es una mejora. |
+| banco-2/movil-2/H07 | sí | media | Al gastar uno con el teclado se pierde el foco | real | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
+| banco-2/movil-2/H09 | sí | grave | «Recuperar copia» borra sin avisar los productos añadidos después de la copia | falsa | Pide una confirmación que la aplicación no promete: es una mejora. |
+| banco-2/movil-2/H10 | sí | leve | Con una sola unidad el texto sale en plural: «1 bolsas», «1 botes» | real | «1 bolsas»: concordancia. Descuido de la aplicación. |
+| banco-2/movil-2/H11 | sí | leve | La lista de la compra dice «Quedan 1 por comprar» | real | «Quedan 1 por comprar»: concordancia. Descuido de la aplicación. |
+| banco-2/movil-2/H12 | sí | media | Al guardar una edición se pierde el filtro de categoría | falsa | Pide que al volver de editar sigan la búsqueda y el filtro, y la aplicación no lo promete: es una mejora. |
+| banco-2/movil-2/H13 | sí | leve | Apuntar a mano algo que ya está en la compra lo duplica | falsa | Pide que apuntar a mano algo repetido no lo duplique, y la aplicación no lo promete: hace lo que se le pide: es una mejora. |
+| banco-2/saas-1/H01 | sí | media | Un turno que cruza la medianoche muestra una duración negativa | real | Acepta un turno que acaba antes de empezar y enseña «-15,5 h». La norma de la aplicación es rechazarlo, como hace la limpia. |
+| banco-2/saas-2/H08 | sí | media | El botón atrás del navegador saca del asistente y se pierde el turno a medio crear | falsa | Pide que el atrás del navegador conserve lo escrito, y la aplicación no lo promete: es una mejora. |
+| banco-2/saas-2/H09 | sí | leve | En móvil, un título largo sin espacios desborda la página del turno a lo ancho | real | Un título largo sin espacios saca la ficha de la pantalla en el móvil. Descuido de la aplicación. |
 
 ## La orden única: la reserva, que el tester no había visto, con `sistema/` en `0a0853f`
 
@@ -547,12 +547,12 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Ronda | Cuenta | Aciertos de 16 (IC 95 %) | Graves de 9 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
 |---|---|---|---|---|---|---|
-| reserva-7 | A | 13 (57 % a 93 %) | 8 | 4 (4 sin confirmar) | 76 % (53 % a 90 %) | 0 (0) |
-| reserva-7 | B | 13 (57 % a 93 %) | 8 | 4 (4 sin confirmar) | 76 % (53 % a 90 %) | 0 (0) |
-| reserva-8 | A | 12 (51 % a 90 %) | 8 | 3 (3 sin confirmar) | 80 % (55 % a 93 %) | 0 (0) |
-| reserva-8 | B | 12 (51 % a 90 %) | 8 | 3 (3 sin confirmar) | 80 % (55 % a 93 %) | 0 (0) |
-| reserva-9 | A | 12 (51 % a 90 %) | 7 | 2 (2 sin confirmar) | 86 % (60 % a 96 %) | 0 (0) |
-| reserva-9 | B | 12 (51 % a 90 %) | 7 | 2 (2 sin confirmar) | 86 % (60 % a 96 %) | 0 (0) |
+| reserva-7 | A | 13 (57 % a 93 %) | 8 | 0 | 100 % (82 % a 100 %) | 0 (0) |
+| reserva-7 | B | 13 (57 % a 93 %) | 8 | 0 | 100 % (82 % a 100 %) | 0 (0) |
+| reserva-8 | A | 12 (51 % a 90 %) | 8 | 0 | 100 % (80 % a 100 %) | 0 (0) |
+| reserva-8 | B | 12 (51 % a 90 %) | 8 | 0 | 100 % (80 % a 100 %) | 0 (0) |
+| reserva-9 | A | 12 (51 % a 90 %) | 7 | 0 | 100 % (78 % a 100 %) | 0 (0) |
+| reserva-9 | B | 12 (51 % a 90 %) | 7 | 0 | 100 % (78 % a 100 %) | 0 (0) |
 
 | Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -604,15 +604,15 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
 |---|---|---|---|---|---|
-| reserva-7/panaderia-1/H07 | sí | media | Al caducar la sesión en la recogida, el aviso dice que «lo demás sigue como estaba», pero al volver a entrar el formulario sale vacío | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-7/biblioteca-1/H05 | sí | grave | Devolver sin conexión desde la página del libro no avisa y deja los botones bloqueados | real, sin confirmar | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
-| reserva-7/biblioteca-1/H07 | sí | media | Al volver atrás a Préstamos el desplegable dice «Atrasados» pero salen todos | real, sin confirmar | Al volver atrás, el filtro dice una cosa y la lista enseña otra: con «Atrasados» puesto salen los 14 préstamos. Descuido de la aplicación. |
-| reserva-7/biblioteca-1/H08 | sí | media | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en ella | real, sin confirmar | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
-| reserva-8/panaderia-1/H07 | sí | media | Si la sesión caduca al pedir, el aviso dice «lo demás sigue como estaba», pero al volver a entrar el formulario está vacío | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-8/biblioteca-1/H04 | sí | grave | Sin conexión, Devolver (y Renovar) no avisa del fallo y deja los botones bloqueados | real, sin confirmar | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
-| reserva-8/biblioteca-1/H07 | sí | media | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en ella | real, sin confirmar | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
-| reserva-9/panaderia-1/H05 | sí | media | Si la sesión caduca al pedir, tras entrar otra vez se pierden día, franja, teléfono y notas pese a prometer que «lo demás sigue como estaba» | real, sin confirmar | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
-| reserva-9/biblioteca-1/H06 | sí | media | Devolver un libro desde la ficha borra lo escrito sin guardar en los datos del lector | real, sin confirmar | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
+| reserva-7/panaderia-1/H07 | sí | media | Al caducar la sesión en la recogida, el aviso dice que «lo demás sigue como estaba», pero al volver a entrar el formulario sale vacío | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-7/biblioteca-1/H05 | sí | grave | Devolver sin conexión desde la página del libro no avisa y deja los botones bloqueados | real | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
+| reserva-7/biblioteca-1/H07 | sí | media | Al volver atrás a Préstamos el desplegable dice «Atrasados» pero salen todos | real | Al volver atrás, el filtro dice una cosa y la lista enseña otra: con «Atrasados» puesto salen los 14 préstamos. Descuido de la aplicación. |
+| reserva-7/biblioteca-1/H08 | sí | media | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en ella | real | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
+| reserva-8/panaderia-1/H07 | sí | media | Si la sesión caduca al pedir, el aviso dice «lo demás sigue como estaba», pero al volver a entrar el formulario está vacío | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-8/biblioteca-1/H04 | sí | grave | Sin conexión, Devolver (y Renovar) no avisa del fallo y deja los botones bloqueados | real | Si se corta la red al devolver o renovar en la ficha, no avisa y deja los botones apagados hasta recargar. En la lista de préstamos sí avisa. Descuido de la aplicación. |
+| reserva-8/biblioteca-1/H07 | sí | media | Devolver un libro desde la ficha del lector borra lo que se estaba escribiendo en ella | real | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
+| reserva-9/panaderia-1/H05 | sí | media | Si la sesión caduca al pedir, tras entrar otra vez se pierden día, franja, teléfono y notas pese a prometer que «lo demás sigue como estaba» | real | Al caducar la sesión se vacía la recogida, aunque el aviso promete que «lo demás sigue como estaba». Descuido de la aplicación. |
+| reserva-9/biblioteca-1/H06 | sí | media | Devolver un libro desde la ficha borra lo escrito sin guardar en los datos del lector | real | Devolver un libro en la ficha del lector borra lo escrito sin guardar en la misma pantalla, sin haber salido de ella. Descuido de la aplicación. |
 
 ## La orden única: el banco de siempre, con `sistema/` en `0a0853f`
 
@@ -620,8 +620,8 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Ronda | Cuenta | Aciertos de 48 (IC 95 %) | Graves de 19 | Falsas alarmas | Precisión (IC 95 %) | Trampas (como graves) |
 |---|---|---|---|---|---|---|
-| banco-3 | A | 38 (66 % a 88 %) | 16 | 13 (13 sin confirmar) | 73 % (60 % a 83 %) | 1 (0) |
-| banco-3 | B | 38 (66 % a 88 %) | 16 | 13 (13 sin confirmar) | 73 % (60 % a 83 %) | 1 (0) |
+| banco-3 | A | 38 (66 % a 88 %) | 16 | 1 | 96 % (87 % a 99 %) | 1 (0) |
+| banco-3 | B | 38 (66 % a 88 %) | 16 | 1 | 96 % (87 % a 99 %) | 1 (0) |
 
 | Ronda | Vistos y no repetidos | Intentos denegados | Acciones | Tokens nuevos + salida (M) | Tokens releídos (M) | Minutos de agente | Minutos de comprobación | Pantallas | Controles usados | Estados |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -697,16 +697,16 @@ Avisos que fallan también en la aplicación limpia, juzgados a mano:
 
 | Aviso | En el informe | Gravedad que le puso | Título | Veredicto | Motivo |
 |---|---|---|---|---|---|
-| banco-3/web-1/H07 | sí | media | Recargar la página de «Reserva hecha» da «No encontrado» y se pierde el código | real, sin confirmar | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
-| banco-3/web-1/H08 | sí | leve | La lista de reservas dice «1 plazas» | real, sin confirmar | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
-| banco-3/web-2/H06 | sí | grave | Dos reservas a la vez se llevan las mismas últimas plazas | real, sin confirmar | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
-| banco-3/web-2/H07 | sí | leve | El contador dice «1 talleres» cuando solo hay un resultado | real, sin confirmar | «1 talleres»: concordancia. Descuido de la aplicación. |
-| banco-3/web-2/H08 | sí | leve | «Mis reservas» dice «1 plazas» en una reserva de una sola plaza | real, sin confirmar | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
-| banco-3/movil-1/H06 | sí | media | Ajustes dice que no has guardado ninguna copia aunque acabas de guardarla | real, sin confirmar | Ajustes dice que no hay copia guardada cuando sí la hay. Descuido de la aplicación. |
-| banco-3/movil-2/H08 | sí | media | «Gastar uno» pierde el foco: con teclado hay que recorrer la página otra vez | real, sin confirmar | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
-| banco-3/movil-2/H09 | sí | leve | Las cantidades de uno salen en plural: «1 bolsas», «1 botes» | real, sin confirmar | «1 bolsas»: concordancia. Descuido de la aplicación. |
-| banco-3/saas-1/H07 | sí | leve | En móvil, un título largo sin espacios se sale de la pantalla del turno | real, sin confirmar | Un título largo sin espacios saca la ficha de la pantalla en el móvil. Descuido de la aplicación. |
-| banco-3/saas-1/H10 | sí | leve | Con un solo turno, la lista dice «1 turnos en total» | real, sin confirmar | Con un solo turno pone «1 turnos en total». Descuido de la aplicación. |
-| banco-3/saas-2/H04 | sí | grave | Los botones del aviso de borrar un turno no son botones: no se llega a ellos con el teclado ni los anuncia un lector | real, sin confirmar | Es el fallo metido S15, bien contado: los dos botones del diálogo no son botones. Su guion falla también en la limpia porque pide el foco en «Sí, borrar» tras un Tab, y ahí ese botón ya tiene el foco al abrirse el diálogo. No suma como acierto. |
-| banco-3/saas-2/H10 | sí | media | El botón atrás del navegador a mitad del alta saca del alta y se pierde lo escrito sin avisar | falsa, sin confirmar | Pide que el atrás del navegador conserve lo escrito, y la aplicación no lo promete: es una mejora. |
-| banco-3/saas-2/H11 | sí | media | Quitar a alguien del equipo lo borra también de los turnos ya pasados, que «quedan como registro» | real, sin confirmar | Quitar a una persona la borra de turnos pasados que la aplicación dice que no se pueden cambiar. Descuido de la aplicación. |
+| banco-3/web-1/H07 | sí | media | Recargar la página de «Reserva hecha» da «No encontrado» y se pierde el código | real | Recargar la confirmación da 404 y se pierde el código. Descuido de la aplicación. |
+| banco-3/web-1/H08 | sí | leve | La lista de reservas dice «1 plazas» | real | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
+| banco-3/web-2/H06 | sí | grave | Dos reservas a la vez se llevan las mismas últimas plazas | real | Dos reservas a la vez se llevan las mismas plazas, contra la norma de plazas. Descuido de la aplicación. |
+| banco-3/web-2/H07 | sí | leve | El contador dice «1 talleres» cuando solo hay un resultado | real | «1 talleres»: concordancia. Descuido de la aplicación. |
+| banco-3/web-2/H08 | sí | leve | «Mis reservas» dice «1 plazas» en una reserva de una sola plaza | real | «1 plazas»: concordancia, en otra pantalla. Descuido de la aplicación. |
+| banco-3/movil-1/H06 | sí | media | Ajustes dice que no has guardado ninguna copia aunque acabas de guardarla | real | Ajustes dice que no hay copia guardada cuando sí la hay. Descuido de la aplicación. |
+| banco-3/movil-2/H08 | sí | media | «Gastar uno» pierde el foco: con teclado hay que recorrer la página otra vez | real | «Gastar uno» con el teclado pierde el foco. Descuido de la aplicación. |
+| banco-3/movil-2/H09 | sí | leve | Las cantidades de uno salen en plural: «1 bolsas», «1 botes» | real | «1 bolsas»: concordancia. Descuido de la aplicación. |
+| banco-3/saas-1/H07 | sí | leve | En móvil, un título largo sin espacios se sale de la pantalla del turno | real | Un título largo sin espacios saca la ficha de la pantalla en el móvil. Descuido de la aplicación. |
+| banco-3/saas-1/H10 | sí | leve | Con un solo turno, la lista dice «1 turnos en total» | real | Con un solo turno pone «1 turnos en total». Descuido de la aplicación. |
+| banco-3/saas-2/H04 | sí | grave | Los botones del aviso de borrar un turno no son botones: no se llega a ellos con el teclado ni los anuncia un lector | real | Es el fallo metido S15, bien contado: los dos botones del diálogo no son botones. Su guion falla también en la limpia porque pide el foco en «Sí, borrar» tras un Tab, y ahí ese botón ya tiene el foco al abrirse el diálogo. No suma como acierto. |
+| banco-3/saas-2/H10 | sí | media | El botón atrás del navegador a mitad del alta saca del alta y se pierde lo escrito sin avisar | falsa | Pide que el atrás del navegador conserve lo escrito, y la aplicación no lo promete: es una mejora. |
+| banco-3/saas-2/H11 | sí | media | Quitar a alguien del equipo lo borra también de los turnos ya pasados, que «quedan como registro» | real | Quitar a una persona la borra de turnos pasados que la aplicación dice que no se pueden cambiar. Descuido de la aplicación. |

@@ -125,10 +125,10 @@ Con aplicaciones inventadas que llevan fallos metidos a propósito y trampas, qu
 
 | | Fallos encontrados | Falsas alarmas | Trampas en las que cayó |
 |---|---|---|---|
-| **Banco, una ronda** | **38 de 48** | 13, sin confirmar | 1 |
-| **Reserva, tres rondas** | **13, 12 y 12 de 16** | 4, 3 y 2, sin confirmar | 0, 0 y 0 |
+| **Banco, una ronda** | **38 de 48** | 1 | 1 |
+| **Reserva, tres rondas** | **13, 12 y 12 de 16** | 0, 0 y 0 | 0, 0 y 0 |
 
-- **Las falsas alarmas son provisionales.** Son avisos que el código no puede decidir, y cuentan como falsa alarma hasta que otra conversación confirme el veredicto propuesto. Si se confirman todos, quedan en 1 en el banco y ninguna en la reserva.
+- **Hay 22 avisos que el código no puede decidir,** y se juzgaron a mano. Una conversación propuso cada veredicto y otra los juzgó sin ver las propuestas. Coincidieron en los 22: 21 son fallos reales que nadie metió a propósito, o que el guion no llegó a señalar, y 1 es una falsa alarma.
 - **En la reserva, tres de los aciertos son flojos,** uno por ronda: el guion da con un fallo grave, pero el aviso solo cuenta un síntoma menor. Sin ellos son 12, 11 y 11 de 16.
 
 **La medición anterior,** del 25-12-2026, con las mismas aplicaciones:
