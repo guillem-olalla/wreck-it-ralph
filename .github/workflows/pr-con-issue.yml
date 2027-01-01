@@ -15,7 +15,7 @@ permissions:
 jobs:
   pr-con-issue:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    uses: guillem-olalla/revisor-action/.github/workflows/pr-con-issue.yml@bb972d66998e3ae6bc8163dad295349dc2475a11
+    uses: guillem-olalla/revisor-action/.github/workflows/pr-con-issue.yml@d2fe0e0cdcb0489f399eed77b020a7e00f1f6514
 
   desde-un-fork:
     # El nombre solo coincide con el de arriba en un fork: en un PR de este repo no puede haber dos checks que se llamen igual.
